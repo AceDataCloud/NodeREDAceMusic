@@ -1,0 +1,191 @@
+[
+  {
+    "id": "midjourney-example-flow",
+    "type": "tab",
+    "label": "Generate and check a Midjourney image",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "midjourney-example-account",
+    "type": "acedatacloud-midjourney-account",
+    "name": "Midjourney"
+  },
+  {
+    "id": "midjourney-example-idea",
+    "type": "inject",
+    "z": "midjourney-example-flow",
+    "name": "Image idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"prompt\":\"A paper lantern floating over a foggy lake\"}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "midjourney-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "midjourney-example-submit",
+    "type": "acedatacloud-midjourney-generate",
+    "z": "midjourney-example-flow",
+    "name": "",
+    "account": "midjourney-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "midjourney-example-id",
+        "midjourney-example-delay"
+      ]
+    ],
+    "operation": "imagine"
+  },
+  {
+    "id": "midjourney-example-id",
+    "type": "debug",
+    "z": "midjourney-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "midjourney-example-delay",
+    "type": "delay",
+    "z": "midjourney-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "midjourney-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "midjourney-example-existing",
+    "type": "inject",
+    "z": "midjourney-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "midjourney-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "midjourney-example-task",
+    "type": "acedatacloud-midjourney-task",
+    "z": "midjourney-example-flow",
+    "name": "",
+    "account": "midjourney-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "midjourney-example-video"
+      ],
+      [
+        "midjourney-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "midjourney-example-video",
+    "type": "debug",
+    "z": "midjourney-example-flow",
+    "name": "Finished image",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "midjourney-example-pending",
+    "type": "debug",
+    "z": "midjourney-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "midjourney-example-catch",
+    "type": "catch",
+    "z": "midjourney-example-flow",
+    "name": "Midjourney errors",
+    "scope": [
+      "midjourney-example-submit",
+      "midjourney-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "midjourney-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "midjourney-example-errors",
+    "type": "debug",
+    "z": "midjourney-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]

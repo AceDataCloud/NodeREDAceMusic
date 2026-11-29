@@ -1,0 +1,44 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-midjourney-generate', {
+    category: 'network',
+    color: '#dbe4ff',
+    defaults: {
+        name: { value: '' },
+        operation: { value: 'imagine', required: true },
+        account: { value: '', type: 'acedatacloud-midjourney-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'midjourney.png',
+    paletteLabel: 'Midjourney generate',
+    label: function() { return this.name || 'Midjourney generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-midjourney-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-row">
+        <label for="node-input-operation">Operation</label>
+        <select id="node-input-operation">
+            <option value="imagine">Imagine</option>
+            <option value="edits">Edit</option>
+            <option value="videos">Video</option>
+        </select>
+    </div>
+    <div class="form-tips">Each input submits one Midjourney request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-midjourney-generate">
+    <p>Generate, edit, or animate a Midjourney image asynchronously. Select the operation in the editor.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A <a href="https://docs.acedata.cloud/openapi/midjourney.json">Midjourney request</a>. Use <code>prompt</code> to imagine an image. Set <code>action</code> and <code>image_id</code> for a follow-up such as <code>upscale1</code>. For Edit or Video, supply <code>image_url</code> and <code>prompt</code>. For Video with <code>action: "extend"</code>, supply <code>video_id</code>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>Midjourney task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>

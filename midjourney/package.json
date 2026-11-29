@@ -1,0 +1,45 @@
+{
+  "name": "@acedatacloud/node-red-midjourney",
+  "version": "1.0.0",
+  "description": "Generate, edit and animate Midjourney images, and retrieve results in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/midjourney#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "midjourney"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "midjourney",
+    "image",
+    "video",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-midjourney-account": "nodes/midjourney-account.js",
+      "acedatacloud-midjourney-generate": "nodes/midjourney-generate.js",
+      "acedatacloud-midjourney-task": "nodes/midjourney-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
