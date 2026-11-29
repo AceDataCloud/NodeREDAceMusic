@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['v*', 'media-v*', 'suno-v*']
+    tags: ['v*', 'media-v*', 'suno-v*', 'happyhorse-v*']
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,7 @@ jobs:
       - run: npm pack --dry-run
       - run: npm pack ./media --dry-run
       - run: npm pack ./suno --dry-run
+      - run: npm pack ./happyhorse --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:
@@ -43,4 +44,12 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           test "suno-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+          npm publish --access public
+      - name: Publish tagged HappyHorse package
+        if: startsWith(github.ref, 'refs/tags/happyhorse-v')
+        working-directory: happyhorse
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test "happyhorse-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
           npm publish --access public
