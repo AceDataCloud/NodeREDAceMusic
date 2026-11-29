@@ -1,0 +1,43 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-gpt-image-generate', {
+    category: 'network',
+    color: '#d8e9df',
+    defaults: {
+        name: { value: '' },
+        operation: { value: 'generate', required: true },
+        account: { value: '', type: 'acedatacloud-gpt-image-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'gpt-image.png',
+    paletteLabel: 'GPT Image generate',
+    label: function() { return this.name || 'GPT Image generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-gpt-image-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-row">
+        <label for="node-input-operation">Operation</label>
+        <select id="node-input-operation">
+            <option value="generate">Generate</option>
+            <option value="edit">Edit</option>
+        </select>
+    </div>
+    <div class="form-tips">Each input submits one GPT Image request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-gpt-image-generate">
+    <p>Submit a GPT Image image request asynchronously.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>An <a href="https://docs.acedata.cloud/openapi/openai.json">image request</a> with <code>prompt</code> and <code>model</code>. Select Edit in the editor and supply <code>image</code> as one URL or an array of URLs to edit an existing image.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>GPT Image task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>

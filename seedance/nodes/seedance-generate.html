@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-seedance-generate', {
+    category: 'network',
+    color: '#edddfa',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-seedance-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'seedance.png',
+    paletteLabel: 'Seedance generate',
+    label: function() { return this.name || 'Seedance generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-seedance-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one Seedance request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-seedance-generate">
+    <p>Submit a Seedance video request asynchronously.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A <a href="https://docs.acedata.cloud/openapi/seedance.json">Seedance request</a> with <code>model</code> and a <code>content</code> array. Use text or reference media items and the video options supported by the model.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>Seedance task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>

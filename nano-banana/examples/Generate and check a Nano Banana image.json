@@ -1,0 +1,190 @@
+[
+  {
+    "id": "nano-banana-example-flow",
+    "type": "tab",
+    "label": "Generate and check a Nano Banana image",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "nano-banana-example-account",
+    "type": "acedatacloud-nano-banana-account",
+    "name": "Nano Banana"
+  },
+  {
+    "id": "nano-banana-example-idea",
+    "type": "inject",
+    "z": "nano-banana-example-flow",
+    "name": "Image idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"generate\",\"model\":\"nano-banana-2\",\"prompt\":\"A paper lantern floating over a foggy lake\"}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "nano-banana-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "nano-banana-example-submit",
+    "type": "acedatacloud-nano-banana-generate",
+    "z": "nano-banana-example-flow",
+    "name": "",
+    "account": "nano-banana-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "nano-banana-example-id",
+        "nano-banana-example-delay"
+      ]
+    ]
+  },
+  {
+    "id": "nano-banana-example-id",
+    "type": "debug",
+    "z": "nano-banana-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "nano-banana-example-delay",
+    "type": "delay",
+    "z": "nano-banana-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "nano-banana-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "nano-banana-example-existing",
+    "type": "inject",
+    "z": "nano-banana-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "nano-banana-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "nano-banana-example-task",
+    "type": "acedatacloud-nano-banana-task",
+    "z": "nano-banana-example-flow",
+    "name": "",
+    "account": "nano-banana-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "nano-banana-example-video"
+      ],
+      [
+        "nano-banana-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "nano-banana-example-video",
+    "type": "debug",
+    "z": "nano-banana-example-flow",
+    "name": "Finished image",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "nano-banana-example-pending",
+    "type": "debug",
+    "z": "nano-banana-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "nano-banana-example-catch",
+    "type": "catch",
+    "z": "nano-banana-example-flow",
+    "name": "Nano Banana errors",
+    "scope": [
+      "nano-banana-example-submit",
+      "nano-banana-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "nano-banana-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "nano-banana-example-errors",
+    "type": "debug",
+    "z": "nano-banana-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]
