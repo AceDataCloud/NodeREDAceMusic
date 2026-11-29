@@ -1,0 +1,43 @@
+<script type="text/javascript">
+    RED.nodes.registerType('ace-music-generate', {
+        category: 'network',
+        color: '#b7d8df',
+        defaults: { name: { value: '' } },
+        credentials: { token: { type: 'password', required: true } },
+        inputs: 1,
+        outputs: 1,
+        outputLabels: ['original task ID'],
+        icon: 'ace-music-wave.svg',
+        paletteLabel: 'ACE Music generate',
+        label: function() { return this.name || 'ACE Music generate'; }
+    });
+</script>
+
+<script type="text/html" data-template-name="ace-music-generate">
+    <div class="form-row"><img src="resources/@acedatacloud/node-red-acemusic/ace-music.png" alt="ACE Music" width="32" height="32"></div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="ACE Music generate">
+    </div>
+    <div class="form-row">
+        <label for="node-input-token"><i class="fa fa-key"></i> Token</label>
+        <input type="password" id="node-input-token" autocomplete="new-password">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="ace-music-generate">
+    <p>Create an asynchronous ACE Music song task.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Provide a <code>prompt</code> for idea generation. For your own lyrics, set <code>custom</code> to true and provide <code>lyric</code>, <code>style</code>, and <code>title</code>. An optional <code>model</code> selects an ACE Music version.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Connect this output to <b>ACE Music task</b> to query the same task.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>Each input sends one generation request and may use Credits. Save the original ID and query it separately. A Catch node can handle missing credentials, failed submissions, and responses without a task ID. Check application history before repeating a submission whose result is uncertain.</p>
+    <p>Store the token under this node’s credentials. Enter the raw token. Open <a href="https://platform.acedata.cloud/console/applications?utm_source=node-red&amp;utm_medium=referral&amp;utm_campaign=evergreen">Ace Data Cloud Applications</a> to manage keys.</p>
+</script>

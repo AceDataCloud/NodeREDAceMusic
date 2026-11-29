@@ -1,0 +1,156 @@
+[
+  {
+    "id": "ace-example",
+    "type": "tab",
+    "label": "Generate and check a song",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "ace-inject",
+    "z": "ace-example",
+    "type": "inject",
+    "name": "Song idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "{\"prompt\": \"A reflective acoustic instrumental\"}",
+    "payloadType": "json",
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "ace-submit"
+      ]
+    ]
+  },
+  {
+    "id": "ace-lookup",
+    "z": "ace-example",
+    "type": "ace-music-task",
+    "name": "",
+    "x": 650,
+    "y": 100,
+    "wires": [
+      [
+        "ace-tracks"
+      ],
+      [
+        "ace-other"
+      ]
+    ]
+  },
+  {
+    "id": "ace-tracks",
+    "z": "ace-example",
+    "type": "debug",
+    "name": "Playable tracks",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 880,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "ace-other",
+    "z": "ace-example",
+    "type": "debug",
+    "name": "No playable tracks",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 880,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "ace-error",
+    "z": "ace-example",
+    "type": "debug",
+    "name": "ACE Music error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error.message",
+    "targetType": "msg",
+    "x": 880,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "ace-catch",
+    "z": "ace-example",
+    "type": "catch",
+    "name": "",
+    "scope": [
+      "ace-lookup",
+      "ace-submit"
+    ],
+    "uncaught": false,
+    "x": 385,
+    "y": 220,
+    "wires": [
+      [
+        "ace-error"
+      ]
+    ]
+  },
+  {
+    "id": "ace-submit",
+    "z": "ace-example",
+    "type": "ace-music-generate",
+    "name": "",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "ace-delay",
+        "ace-task-id"
+      ]
+    ]
+  },
+  {
+    "id": "ace-delay",
+    "z": "ace-example",
+    "type": "delay",
+    "name": "Check once after 15s",
+    "pauseType": "delay",
+    "timeout": "15",
+    "timeoutUnits": "seconds",
+    "x": 495,
+    "y": 135,
+    "wires": [
+      [
+        "ace-lookup"
+      ]
+    ]
+  },
+  {
+    "id": "ace-task-id",
+    "z": "ace-example",
+    "type": "debug",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 500,
+    "y": 60,
+    "wires": []
+  }
+]
