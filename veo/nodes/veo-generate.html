@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-veo-generate', {
+    category: 'network',
+    color: '#d3e6fb',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-veo-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'veo.png',
+    paletteLabel: 'Veo generate',
+    label: function() { return this.name || 'Veo generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-veo-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one Veo request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-veo-generate">
+    <p>Generate or upscale a Veo video asynchronously.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A <a href="https://docs.acedata.cloud/openapi/veo.json">Veo video request</a> with an <code>action</code>. Use <code>text2video</code>, <code>image2video</code>, <code>ingredients2video</code>, or <code>get1080p</code>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>Veo task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>
