@@ -2,7 +2,7 @@ name: Publish Veo and Google Search Node-RED packages
 
 on:
   push:
-    tags: ['veo-v*', 'serp-v*']
+    tags: ['node-red-veo-v*', 'serp-v*']
 
 permissions:
   contents: read
@@ -23,7 +23,8 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          package_dir="${GITHUB_REF_NAME%%-v*}"
+          package_tag="${GITHUB_REF_NAME#node-red-}"
+          package_dir="${package_tag%%-v*}"
           cd "$package_dir"
-          test "$package_dir-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+          test "$package_dir-v$(node -p 'require("./package.json").version')" = "$package_tag"
           npm publish --access public
