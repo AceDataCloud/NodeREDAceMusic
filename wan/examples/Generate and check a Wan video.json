@@ -1,0 +1,190 @@
+[
+  {
+    "id": "wan-example-flow",
+    "type": "tab",
+    "label": "Generate and check a Wan video",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "wan-example-account",
+    "type": "acedatacloud-wan-account",
+    "name": "Wan"
+  },
+  {
+    "id": "wan-example-idea",
+    "type": "inject",
+    "z": "wan-example-flow",
+    "name": "Video idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"model\":\"wan2.6-t2v\",\"action\":\"text2video\",\"prompt\":\"A paper lantern drifting over a foggy lake\",\"resolution\":\"720P\",\"duration\":5}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "wan-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "wan-example-submit",
+    "type": "acedatacloud-wan-generate",
+    "z": "wan-example-flow",
+    "name": "",
+    "account": "wan-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "wan-example-id",
+        "wan-example-delay"
+      ]
+    ]
+  },
+  {
+    "id": "wan-example-id",
+    "type": "debug",
+    "z": "wan-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "wan-example-delay",
+    "type": "delay",
+    "z": "wan-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "wan-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "wan-example-existing",
+    "type": "inject",
+    "z": "wan-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "wan-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "wan-example-task",
+    "type": "acedatacloud-wan-task",
+    "z": "wan-example-flow",
+    "name": "",
+    "account": "wan-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "wan-example-video"
+      ],
+      [
+        "wan-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "wan-example-video",
+    "type": "debug",
+    "z": "wan-example-flow",
+    "name": "Finished video",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "wan-example-pending",
+    "type": "debug",
+    "z": "wan-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "wan-example-catch",
+    "type": "catch",
+    "z": "wan-example-flow",
+    "name": "Wan errors",
+    "scope": [
+      "wan-example-submit",
+      "wan-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "wan-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "wan-example-errors",
+    "type": "debug",
+    "z": "wan-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]

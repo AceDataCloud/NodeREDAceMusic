@@ -1,0 +1,28 @@
+name: Publish Wan Node-RED package
+
+on:
+  push:
+    tags: ['wan-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Publish the tagged package
+        working-directory: wan
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test "wan-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+          npm publish --access public
