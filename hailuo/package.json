@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-hailuo",
+  "version": "1.0.0",
+  "description": "Generate and retrieve Hailuo videos from prompts or an initial image in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/hailuo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "hailuo"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "hailuo",
+    "video",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-hailuo-account": "nodes/hailuo-account.js",
+      "acedatacloud-hailuo-generate": "nodes/hailuo-generate.js",
+      "acedatacloud-hailuo-task": "nodes/hailuo-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

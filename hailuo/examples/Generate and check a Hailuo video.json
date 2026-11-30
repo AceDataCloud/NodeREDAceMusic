@@ -1,0 +1,190 @@
+[
+  {
+    "id": "hailuo-example-flow",
+    "type": "tab",
+    "label": "Generate and check a Hailuo video",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "hailuo-example-account",
+    "type": "acedatacloud-hailuo-account",
+    "name": "Hailuo"
+  },
+  {
+    "id": "hailuo-example-idea",
+    "type": "inject",
+    "z": "hailuo-example-flow",
+    "name": "Video idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"generate\",\"prompt\":\"A paper lantern drifting over a foggy lake\",\"model\":\"minimax-t2v\"}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "hailuo-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "hailuo-example-submit",
+    "type": "acedatacloud-hailuo-generate",
+    "z": "hailuo-example-flow",
+    "name": "",
+    "account": "hailuo-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "hailuo-example-id",
+        "hailuo-example-delay"
+      ]
+    ]
+  },
+  {
+    "id": "hailuo-example-id",
+    "type": "debug",
+    "z": "hailuo-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "hailuo-example-delay",
+    "type": "delay",
+    "z": "hailuo-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "hailuo-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "hailuo-example-existing",
+    "type": "inject",
+    "z": "hailuo-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "hailuo-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "hailuo-example-task",
+    "type": "acedatacloud-hailuo-task",
+    "z": "hailuo-example-flow",
+    "name": "",
+    "account": "hailuo-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "hailuo-example-video"
+      ],
+      [
+        "hailuo-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "hailuo-example-video",
+    "type": "debug",
+    "z": "hailuo-example-flow",
+    "name": "Finished video",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "hailuo-example-pending",
+    "type": "debug",
+    "z": "hailuo-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "hailuo-example-catch",
+    "type": "catch",
+    "z": "hailuo-example-flow",
+    "name": "Hailuo errors",
+    "scope": [
+      "hailuo-example-submit",
+      "hailuo-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "hailuo-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "hailuo-example-errors",
+    "type": "debug",
+    "z": "hailuo-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]

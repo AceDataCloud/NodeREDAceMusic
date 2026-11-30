@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-kling-generate', {
+    category: 'network',
+    color: '#d5eddf',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-kling-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'kling.png',
+    paletteLabel: 'Kling generate',
+    label: function() { return this.name || 'Kling generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-kling-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one Kling request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-kling-generate">
+    <p>Generate a Kling video asynchronously from a prompt or reference media.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A <a href="https://docs.acedata.cloud/openapi/kling.json">Kling video request</a> using <code>text2video</code>, <code>image2video</code>, or <code>extend</code>. Use the matching prompt, frame or video ID. The node sends the request asynchronously.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>Kling task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>

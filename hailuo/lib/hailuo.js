@@ -1,0 +1,72 @@
+'use strict';
+
+const succeeded = new Set(['succeeded', 'completed', 'complete', 'success']);
+const failed = new Set(['failed', 'failure', 'error', 'cancelled', 'canceled']);
+
+function inputHandler(RED, node, config, handle) {
+  RED.nodes.createNode(node, config);
+  node.on('input', async (msg, send, done) => {
+    try {
+      const token = RED.nodes.getNode(config.account)?.credentials?.token?.trim();
+      if (!token) throw new Error('Configure an application token with access to Hailuo.');
+      await handle(msg, send, token);
+      done();
+    } catch (error) {
+      done(error);
+    }
+  });
+}
+
+async function post(path, body, token) {
+  const response = await fetch('https://api.acedata.cloud/hailuo/' + path, {
+    method: 'POST',
+    redirect: 'error',
+    signal: AbortSignal.timeout(30000),
+    headers: {
+      Authorization: 'Bearer ' + token,
+      Accept: 'application/json',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body)
+  });
+  if (!response.ok) throw new Error('Hailuo returned HTTP ' + response.status + '.');
+  try {
+    return await response.json();
+  } catch {
+    throw new Error('Hailuo did not return valid JSON.');
+  }
+}
+
+function generationRequest(payload) {
+  if (Object.prototype.toString.call(payload) !== '[object Object]' || payload.action !== 'generate') {
+    throw new Error('Set msg.payload to a Hailuo video request object with action "generate".');
+  }
+  return { ...payload, async: true };
+}
+
+function isHttps(value) {
+  if (typeof value !== 'string' || !URL.canParse(value)) return false;
+  const url = new URL(value);
+  return url.protocol === 'https:' && !url.username && !url.password;
+}
+
+function taskResult(record, id) {
+  if (!record || !Object.keys(record).length) throw new Error('No matching Hailuo task was found.');
+  const response = record.response;
+  if (record.id !== id || (response?.task_id != null && response.task_id !== id)) {
+    throw new Error('The task ID in the response does not match the requested ID.');
+  }
+  const state = String(response?.state || response?.status || record.state || record.status || '').toLowerCase();
+  if (record.error || response?.error || response?.success === false || failed.has(state)) {
+    throw new Error('The Hailuo task failed. Check the original task in application history.');
+  }
+  const finished = succeeded.has(state) || (Number.isFinite(record.finished_at) && record.finished_at > 0);
+  if (!finished) return { id, state: 'pending', result: null };
+  const videos = (Array.isArray(response?.data) ? response.data : [])
+    .filter(row => isHttps(row?.video_url) && !failed.has(String(row.state || row.status || '').toLowerCase()))
+    .map(row => ({ video_url: row.video_url }));
+  if (!videos.length) throw new Error('The completed Hailuo task has no playable HTTPS video.');
+  return { id, state: 'succeeded', result: { video_url: videos[0].video_url, videos } };
+}
+
+module.exports = { inputHandler, post, generationRequest, taskResult };
