@@ -1,0 +1,34 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-flux-task', {
+    category: 'network',
+    color: '#eeceea',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-flux-account', required: true }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ['finished result', 'pending task'],
+    icon: 'flux.png',
+    paletteLabel: 'Flux task',
+    label: function() { return this.name || 'Flux task'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-flux-task">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-flux-task">
+    <p>Look up an existing Flux task once.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The task ID from <strong>Flux generate</strong> or application history.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <ol class="node-ports">
+        <li>A succeeded task with the image or video URLs under <code>msg.payload.result.images</code> and <code>msg.payload.result.videos</code>.</li>
+        <li>A pending task. Save <code>msg.payload.id</code> and pass it back as <code>msg.payload</code> for another lookup.</li>
+    </ol>
+    <p>A Catch node receives failed tasks, mismatched IDs, missing results, and HTTP or transport errors.</p>
+</script>

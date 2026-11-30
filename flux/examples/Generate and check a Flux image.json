@@ -1,0 +1,190 @@
+[
+  {
+    "id": "flux-example-flow",
+    "type": "tab",
+    "label": "Generate and check a Flux image",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "flux-example-account",
+    "type": "acedatacloud-flux-account",
+    "name": "Flux"
+  },
+  {
+    "id": "flux-example-idea",
+    "type": "inject",
+    "z": "flux-example-flow",
+    "name": "Image prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"generate\",\"model\":\"flux-dev\",\"prompt\":\"A paper lantern drifting over a foggy lake\",\"size\":\"1024x1024\"}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "flux-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "flux-example-submit",
+    "type": "acedatacloud-flux-generate",
+    "z": "flux-example-flow",
+    "name": "",
+    "account": "flux-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "flux-example-id",
+        "flux-example-delay"
+      ]
+    ]
+  },
+  {
+    "id": "flux-example-id",
+    "type": "debug",
+    "z": "flux-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "flux-example-delay",
+    "type": "delay",
+    "z": "flux-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "flux-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "flux-example-existing",
+    "type": "inject",
+    "z": "flux-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "flux-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "flux-example-task",
+    "type": "acedatacloud-flux-task",
+    "z": "flux-example-flow",
+    "name": "",
+    "account": "flux-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "flux-example-video"
+      ],
+      [
+        "flux-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "flux-example-video",
+    "type": "debug",
+    "z": "flux-example-flow",
+    "name": "Finished image",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "flux-example-pending",
+    "type": "debug",
+    "z": "flux-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "flux-example-catch",
+    "type": "catch",
+    "z": "flux-example-flow",
+    "name": "Flux errors",
+    "scope": [
+      "flux-example-submit",
+      "flux-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "flux-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "flux-example-errors",
+    "type": "debug",
+    "z": "flux-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]

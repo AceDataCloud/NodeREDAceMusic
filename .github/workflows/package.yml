@@ -24,6 +24,9 @@ jobs:
       - run: npm pack ./happyhorse --dry-run
       - run: npm pack ./kling --dry-run
       - run: npm pack ./hailuo --dry-run
+      - run: npm pack ./flux --dry-run
+      - run: npm pack ./qwen-image --dry-run
+      - run: npm pack ./fish-audio --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:
