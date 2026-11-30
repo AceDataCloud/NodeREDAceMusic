@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-kling",
+  "version": "1.0.0",
+  "description": "Generate, extend, and retrieve Kling videos in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/kling#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "kling"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "kling",
+    "video",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-kling-account": "nodes/kling-account.js",
+      "acedatacloud-kling-generate": "nodes/kling-generate.js",
+      "acedatacloud-kling-task": "nodes/kling-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
