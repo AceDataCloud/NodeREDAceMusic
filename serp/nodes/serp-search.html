@@ -1,0 +1,47 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-serp-search', {
+    category: 'network',
+    color: '#daeaf6',
+    defaults: {
+        name: { value: '' },
+        searchType: { value: 'search', required: true },
+        account: { value: '', type: 'acedatacloud-serp-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['search result'],
+    icon: 'serp.png',
+    paletteLabel: 'Google Search',
+    label: function() { return this.name || 'Google Search'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-serp-search">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-row">
+        <label for="node-input-searchType">Search type</label>
+        <select id="node-input-searchType">
+            <option value="search">Web</option>
+            <option value="images">Images</option>
+            <option value="news">News</option>
+            <option value="maps">Maps</option>
+            <option value="places">Places</option>
+            <option value="videos">Videos</option>
+        </select>
+    </div>
+    <div class="form-tips">Each input submits one search and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-serp-search">
+    <p>Search Google using the Ace Data Cloud <a href="https://docs.acedata.cloud/openapi/serp.json">SERP API</a>.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string | object</span></dt>
+        <dd>A search query string or a request with <code>query</code> and options such as <code>page</code>, <code>country</code>, or <code>language</code>. The request’s <code>type</code> overrides the configured search type.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The search response, including result lists, source links, and available metadata.</dd>
+    </dl>
+    <p>A Catch node receives request errors.</p>
+</script>

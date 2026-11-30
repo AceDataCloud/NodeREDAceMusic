@@ -1,0 +1,190 @@
+[
+  {
+    "id": "veo-example-flow",
+    "type": "tab",
+    "label": "Generate and check a Veo video",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "veo-example-account",
+    "type": "acedatacloud-veo-account",
+    "name": "Veo"
+  },
+  {
+    "id": "veo-example-idea",
+    "type": "inject",
+    "z": "veo-example-flow",
+    "name": "Video idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"action\":\"text2video\",\"model\":\"veo31-fast\",\"prompt\":\"A paper lantern drifting over a foggy lake\"}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "veo-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "veo-example-submit",
+    "type": "acedatacloud-veo-generate",
+    "z": "veo-example-flow",
+    "name": "",
+    "account": "veo-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "veo-example-id",
+        "veo-example-delay"
+      ]
+    ]
+  },
+  {
+    "id": "veo-example-id",
+    "type": "debug",
+    "z": "veo-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "veo-example-delay",
+    "type": "delay",
+    "z": "veo-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "veo-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "veo-example-existing",
+    "type": "inject",
+    "z": "veo-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "veo-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "veo-example-task",
+    "type": "acedatacloud-veo-task",
+    "z": "veo-example-flow",
+    "name": "",
+    "account": "veo-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "veo-example-video"
+      ],
+      [
+        "veo-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "veo-example-video",
+    "type": "debug",
+    "z": "veo-example-flow",
+    "name": "Finished video",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "veo-example-pending",
+    "type": "debug",
+    "z": "veo-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "veo-example-catch",
+    "type": "catch",
+    "z": "veo-example-flow",
+    "name": "Veo errors",
+    "scope": [
+      "veo-example-submit",
+      "veo-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "veo-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "veo-example-errors",
+    "type": "debug",
+    "z": "veo-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]

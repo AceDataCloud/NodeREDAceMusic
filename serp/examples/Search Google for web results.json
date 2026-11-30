@@ -1,0 +1,101 @@
+[
+  {
+    "id": "serp-example-flow",
+    "type": "tab",
+    "label": "Search Google for web results",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "serp-example-account",
+    "type": "acedatacloud-serp-account",
+    "name": "Google Search"
+  },
+  {
+    "id": "serp-example-query",
+    "type": "inject",
+    "z": "serp-example-flow",
+    "name": "Search query",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "Node-RED documentation",
+    "payloadType": "str",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "serp-example-search"
+      ]
+    ]
+  },
+  {
+    "id": "serp-example-search",
+    "type": "acedatacloud-serp-search",
+    "z": "serp-example-flow",
+    "name": "",
+    "account": "serp-example-account",
+    "searchType": "search",
+    "x": 355,
+    "y": 100,
+    "wires": [
+      [
+        "serp-example-results"
+      ]
+    ]
+  },
+  {
+    "id": "serp-example-results",
+    "type": "debug",
+    "z": "serp-example-flow",
+    "name": "Google Search results",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 605,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "serp-example-catch",
+    "type": "catch",
+    "z": "serp-example-flow",
+    "name": "Search errors",
+    "scope": [
+      "serp-example-search"
+    ],
+    "uncaught": false,
+    "x": 360,
+    "y": 185,
+    "wires": [
+      [
+        "serp-example-error"
+      ]
+    ]
+  },
+  {
+    "id": "serp-example-error",
+    "type": "debug",
+    "z": "serp-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 565,
+    "y": 185,
+    "wires": []
+  }
+]
