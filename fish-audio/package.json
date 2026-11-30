@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-fish-audio",
+  "version": "1.0.0",
+  "description": "Synthesize speech with Fish Audio and retrieve the original synthesis task in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/fish-audio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "fish-audio"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "fish-audio",
+    "audio",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-fish-audio-account": "nodes/fish-audio-account.js",
+      "acedatacloud-fish-audio-generate": "nodes/fish-audio-generate.js",
+      "acedatacloud-fish-audio-task": "nodes/fish-audio-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

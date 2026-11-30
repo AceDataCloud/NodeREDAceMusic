@@ -1,0 +1,34 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-qwen-image-task', {
+    category: 'network',
+    color: '#ded6ff',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-qwen-image-account', required: true }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ['finished result', 'pending task'],
+    icon: 'qwen-image.png',
+    paletteLabel: 'Qwen Image task',
+    label: function() { return this.name || 'Qwen Image task'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-qwen-image-task">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-qwen-image-task">
+    <p>Look up an existing Qwen Image task once.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The task ID from <strong>Qwen Image generate</strong> or application history.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <ol class="node-ports">
+        <li>A succeeded task with image URLs in <code>msg.payload.result.images</code>.</li>
+        <li>A pending task. Save <code>msg.payload.id</code> and pass it back as <code>msg.payload</code> for another lookup.</li>
+    </ol>
+    <p>A Catch node receives failed tasks, mismatched IDs, missing results, and HTTP or transport errors.</p>
+</script>

@@ -1,0 +1,37 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-flux-generate', {
+    category: 'network',
+    color: '#eeceea',
+    defaults: {
+        name: { value: '' },
+        operation: { value: 'images' },
+        account: { value: '', type: 'acedatacloud-flux-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'flux.png',
+    paletteLabel: 'Flux generate',
+    label: function() { return this.name || 'Flux generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-flux-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-row"><label for="node-input-operation">Operation</label><select id="node-input-operation"><option value="images">Image</option><option value="videos">Video</option></select></div>
+    <div class="form-tips">Each input submits one Flux request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-flux-generate">
+    <p>Generate images and videos with Flux and retrieve their original tasks in Node-RED.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A Flux image request with <code>action</code>, <code>prompt</code>, and <code>size</code>, or a Flux video request for the selected operation. Choose <strong>Video</strong> in the node for <code>t2v</code>, <code>i2v</code>, <code>v2v</code> or <code>draft_enhance</code>. See the <a href="https://docs.acedata.cloud/openapi/flux.json">public API contract</a>. The node sends the request asynchronously.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>Flux task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>

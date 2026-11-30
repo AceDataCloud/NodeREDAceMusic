@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-qwen-image",
+  "version": "1.0.0",
+  "description": "Generate or edit Qwen Image images and retrieve their original tasks in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/qwen-image#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "qwen-image"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "qwen-image",
+    "image",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-qwen-image-account": "nodes/qwen-image-account.js",
+      "acedatacloud-qwen-image-generate": "nodes/qwen-image-generate.js",
+      "acedatacloud-qwen-image-task": "nodes/qwen-image-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

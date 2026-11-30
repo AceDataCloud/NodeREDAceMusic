@@ -6,7 +6,7 @@ Create songs with **ACE Music generate**, then retrieve the same task and route 
 
 For audio, image and video generation and task lookup across ten services, install [Ace Data Cloud media for Node-RED](https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/media). Both packages can be installed together.
 
-For independent video integrations, see [Kling for Node-RED](kling) and [Hailuo for Node-RED](hailuo).
+For independent video integrations, see [Kling for Node-RED](kling) and [Hailuo for Node-RED](hailuo). Standalone packages are also available for [Flux](flux), [Qwen Image](qwen-image), and [Fish Audio](fish-audio).
 
 ## Install
 

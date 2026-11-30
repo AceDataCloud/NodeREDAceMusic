@@ -1,0 +1,190 @@
+[
+  {
+    "id": "fish-audio-example-flow",
+    "type": "tab",
+    "label": "Synthesize and check Fish Audio speech",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "fish-audio-example-account",
+    "type": "acedatacloud-fish-audio-account",
+    "name": "Fish Audio"
+  },
+  {
+    "id": "fish-audio-example-idea",
+    "type": "inject",
+    "z": "fish-audio-example-flow",
+    "name": "Text to synthesize",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"text\":\"Your report is ready to review.\",\"format\":\"mp3\"}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "fish-audio-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "fish-audio-example-submit",
+    "type": "acedatacloud-fish-audio-generate",
+    "z": "fish-audio-example-flow",
+    "name": "",
+    "account": "fish-audio-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "fish-audio-example-id",
+        "fish-audio-example-delay"
+      ]
+    ]
+  },
+  {
+    "id": "fish-audio-example-id",
+    "type": "debug",
+    "z": "fish-audio-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "fish-audio-example-delay",
+    "type": "delay",
+    "z": "fish-audio-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "fish-audio-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "fish-audio-example-existing",
+    "type": "inject",
+    "z": "fish-audio-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "fish-audio-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "fish-audio-example-task",
+    "type": "acedatacloud-fish-audio-task",
+    "z": "fish-audio-example-flow",
+    "name": "",
+    "account": "fish-audio-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "fish-audio-example-video"
+      ],
+      [
+        "fish-audio-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "fish-audio-example-video",
+    "type": "debug",
+    "z": "fish-audio-example-flow",
+    "name": "Finished audio",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "fish-audio-example-pending",
+    "type": "debug",
+    "z": "fish-audio-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "fish-audio-example-catch",
+    "type": "catch",
+    "z": "fish-audio-example-flow",
+    "name": "Fish Audio errors",
+    "scope": [
+      "fish-audio-example-submit",
+      "fish-audio-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "fish-audio-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "fish-audio-example-errors",
+    "type": "debug",
+    "z": "fish-audio-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]

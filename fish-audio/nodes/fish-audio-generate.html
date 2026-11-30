@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-fish-audio-generate', {
+    category: 'network',
+    color: '#d7e8f4',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-fish-audio-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'fish-audio.png',
+    paletteLabel: 'Fish Audio synthesize',
+    label: function() { return this.name || 'Fish Audio synthesize'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-fish-audio-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one Fish Audio request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-fish-audio-generate">
+    <p>Synthesize speech with Fish Audio and retrieve the original synthesis task in Node-RED.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A text-to-speech request with <code>text</code>. For a saved voice use its existing <code>reference_id</code>. Choose a documented <code>format</code> when needed. See the <a href="https://docs.acedata.cloud/openapi/fish.json">public API contract</a>. The node sends the request asynchronously.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>Fish Audio task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>
