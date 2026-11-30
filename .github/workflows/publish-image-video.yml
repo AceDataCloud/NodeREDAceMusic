@@ -1,8 +1,8 @@
-name: Publish standalone media Node-RED packages
+name: Publish standalone Node-RED packages
 
 on:
   push:
-    tags: ['gpt-image-v*', 'nano-banana-v*', 'seedream-v*', 'seedance-v*', 'flux-v*', 'qwen-image-v*', 'fish-audio-v*']
+    tags: ['gpt-image-v*', 'nano-banana-v*', 'seedream-v*', 'seedance-v*', 'flux-v*', 'qwen-image-v*', 'fish-audio-v*', 'luma-v*', 'short-url-v*', 'minimax-v*']
 
 permissions:
   contents: read

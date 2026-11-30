@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-minimax",
+  "version": "1.0.0",
+  "description": "Generate MiniMax H3 video from text or media references and retrieve the original task in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/minimax#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "minimax"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "minimax",
+    "video",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-minimax-account": "nodes/minimax-account.js",
+      "acedatacloud-minimax-generate": "nodes/minimax-generate.js",
+      "acedatacloud-minimax-task": "nodes/minimax-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "short-url-flow",
+    "type": "tab",
+    "label": "Create a short link"
+  },
+  {
+    "id": "short-url-account",
+    "type": "acedatacloud-short-url-account",
+    "name": "Short URL"
+  },
+  {
+    "id": "short-url-input",
+    "type": "inject",
+    "z": "short-url-flow",
+    "name": "URL to shorten",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "https://example.com/guides/node-red?source=example",
+    "payloadType": "str",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "short-url-create"
+      ]
+    ]
+  },
+  {
+    "id": "short-url-create",
+    "type": "acedatacloud-short-url-create",
+    "z": "short-url-flow",
+    "account": "short-url-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "short-url-result"
+      ]
+    ]
+  },
+  {
+    "id": "short-url-result",
+    "type": "debug",
+    "z": "short-url-flow",
+    "name": "Short HTTPS link",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 565,
+    "y": 100,
+    "wires": []
+  }
+]

@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-short-url-create', {
+    category: 'network',
+    color: '#d2ede6',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-short-url-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['short HTTPS link'],
+    icon: 'short-url.png',
+    paletteLabel: 'Short URL create',
+    label: function() { return this.name || 'Short URL create'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-short-url-create">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one Short URL request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-short-url-create">
+    <p>Create a short link from an HTTP or HTTPS URL without embedded credentials.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string | object</span></dt>
+        <dd>The original URL as a string, or an object containing <code>content</code>. See the <a href="https://docs.acedata.cloud/openapi/shorturl.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The shortened HTTPS link.</dd>
+    </dl>
+    <p>A Catch node receives request errors. Each input sends one request.</p>
+</script>
