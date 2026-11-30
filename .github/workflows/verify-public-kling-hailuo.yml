@@ -1,0 +1,39 @@
+name: Verify public Kling and Hailuo npm packages
+on:
+  push:
+    branches: [ci/node-red-kling-hailuo-public-20261201]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read and verify exact anonymous downloads
+        run: |
+          set -euo pipefail
+          export npm_config_userconfig="$RUNNER_TEMP/blank.npmrc"
+          touch "$npm_config_userconfig"
+          mkdir -p "$RUNNER_TEMP/public-npm/source"
+          for product in kling hailuo; do
+            package="@acedatacloud/node-red-$product@1.0.0"
+            metadata="$RUNNER_TEMP/public-npm/$product.json"
+            npm view "$package" --json --registry=https://registry.npmjs.org > "$metadata"
+            test "$(jq -r '.gitHead' "$metadata")" = edf79cf641aa1aff7f72e095f89d58ab8178a291
+            asset="acedatacloud-node-red-$product-1.0.0.tgz"
+            npm pack "$package" --registry=https://registry.npmjs.org --pack-destination "$RUNNER_TEMP/public-npm" --json
+            npm pack "./$product" --pack-destination "$RUNNER_TEMP/public-npm/source" --json
+            cmp "$RUNNER_TEMP/public-npm/$asset" "$RUNNER_TEMP/public-npm/source/$asset"
+            test "$(sha1sum "$RUNNER_TEMP/public-npm/$asset" | cut -d' ' -f1)" = "$(jq -r '.dist.shasum' "$metadata")"
+            actual="$(openssl dgst -sha512 -binary "$RUNNER_TEMP/public-npm/$asset" | openssl base64 -A)"
+            test "sha512-$actual" = "$(jq -r '.dist.integrity' "$metadata")"
+            sha256sum "$RUNNER_TEMP/public-npm/$asset"
+          done
+          rm -r "$RUNNER_TEMP/public-npm/source"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-public-npm-downloads
+          path: ${{ runner.temp }}/public-npm
