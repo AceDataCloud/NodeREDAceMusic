@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-luma-generate', {
+    category: 'network',
+    color: '#e7dcf6',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-luma-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'luma.png',
+    paletteLabel: 'Luma generate',
+    label: function() { return this.name || 'Luma generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-luma-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one Luma request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-luma-generate">
+    <p>Generate or extend Luma videos and retrieve the original task in Node-RED.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>For generation supply <code>prompt</code> and optional <code>start_image_url</code> or <code>end_image_url</code>. For extension use <code>action: "extend"</code> with the previous <code>video_id</code> or <code>video_url</code>. See the <a href="https://docs.acedata.cloud/openapi/luma.json">public API contract</a>. The node sends the request asynchronously.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>Luma task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating an uncertain submission. A Catch node receives request errors.</p>
+</script>

@@ -27,6 +27,9 @@ jobs:
       - run: npm pack ./flux --dry-run
       - run: npm pack ./qwen-image --dry-run
       - run: npm pack ./fish-audio --dry-run
+      - run: npm pack ./luma --dry-run
+      - run: npm pack ./short-url --dry-run
+      - run: npm pack ./minimax --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:
