@@ -1,0 +1,42 @@
+{
+  "name": "@acedatacloud/node-red-claude",
+  "version": "1.0.0",
+  "description": "Call the native Ace Data Cloud Claude Messages API from a Node-RED flow.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/claude#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "claude"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "claude",
+    "chat",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-claude-account": "nodes/claude-account.js",
+      "acedatacloud-claude-messages": "nodes/claude-messages.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

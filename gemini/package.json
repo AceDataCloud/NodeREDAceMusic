@@ -1,0 +1,42 @@
+{
+  "name": "@acedatacloud/node-red-gemini",
+  "version": "1.0.0",
+  "description": "Call the native Ace Data Cloud Gemini Generate Content API from a Node-RED flow.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/gemini#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "gemini"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "gemini",
+    "chat",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-gemini-account": "nodes/gemini-account.js",
+      "acedatacloud-gemini-generate-content": "nodes/gemini-generate-content.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

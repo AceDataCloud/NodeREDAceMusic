@@ -30,6 +30,9 @@ jobs:
       - run: npm pack ./luma --dry-run
       - run: npm pack ./short-url --dry-run
       - run: npm pack ./minimax --dry-run
+      - run: npm pack ./openai-chat --dry-run
+      - run: npm pack ./claude --dry-run
+      - run: npm pack ./gemini --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:
