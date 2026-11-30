@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-nano-banana",
+  "version": "1.0.0",
+  "description": "Generate, edit and retrieve Nano Banana images in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/nano-banana#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "nano-banana"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "nano-banana",
+    "image",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-nano-banana-account": "nodes/nano-banana-account.js",
+      "acedatacloud-nano-banana-generate": "nodes/nano-banana-generate.js",
+      "acedatacloud-nano-banana-task": "nodes/nano-banana-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

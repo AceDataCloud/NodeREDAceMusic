@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-gpt-image",
+  "version": "1.0.0",
+  "description": "Generate, edit and retrieve GPT Image artwork in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/gpt-image#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "gpt-image"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "gpt-image",
+    "image",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-gpt-image-account": "nodes/gpt-image-account.js",
+      "acedatacloud-gpt-image-generate": "nodes/gpt-image-generate.js",
+      "acedatacloud-gpt-image-task": "nodes/gpt-image-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

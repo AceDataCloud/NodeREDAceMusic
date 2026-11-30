@@ -1,0 +1,190 @@
+[
+  {
+    "id": "seedream-example-flow",
+    "type": "tab",
+    "label": "Generate and check a Seedream image",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "seedream-example-account",
+    "type": "acedatacloud-seedream-account",
+    "name": "Seedream"
+  },
+  {
+    "id": "seedream-example-idea",
+    "type": "inject",
+    "z": "seedream-example-flow",
+    "name": "Image idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"model\":\"doubao-seedream-5-0-260628\",\"prompt\":\"A paper lantern floating over a foggy lake\"}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "seedream-example-submit"
+      ]
+    ]
+  },
+  {
+    "id": "seedream-example-submit",
+    "type": "acedatacloud-seedream-generate",
+    "z": "seedream-example-flow",
+    "name": "",
+    "account": "seedream-example-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "seedream-example-id",
+        "seedream-example-delay"
+      ]
+    ]
+  },
+  {
+    "id": "seedream-example-id",
+    "type": "debug",
+    "z": "seedream-example-flow",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "seedream-example-delay",
+    "type": "delay",
+    "z": "seedream-example-flow",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "seedream-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "seedream-example-existing",
+    "type": "inject",
+    "z": "seedream-example-flow",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "seedream-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "seedream-example-task",
+    "type": "acedatacloud-seedream-task",
+    "z": "seedream-example-flow",
+    "name": "",
+    "account": "seedream-example-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "seedream-example-video"
+      ],
+      [
+        "seedream-example-pending"
+      ]
+    ]
+  },
+  {
+    "id": "seedream-example-video",
+    "type": "debug",
+    "z": "seedream-example-flow",
+    "name": "Finished image",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "seedream-example-pending",
+    "type": "debug",
+    "z": "seedream-example-flow",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "seedream-example-catch",
+    "type": "catch",
+    "z": "seedream-example-flow",
+    "name": "Seedream errors",
+    "scope": [
+      "seedream-example-submit",
+      "seedream-example-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "seedream-example-errors"
+      ]
+    ]
+  },
+  {
+    "id": "seedream-example-errors",
+    "type": "debug",
+    "z": "seedream-example-flow",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]

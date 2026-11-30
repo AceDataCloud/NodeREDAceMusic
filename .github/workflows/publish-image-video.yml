@@ -1,0 +1,29 @@
+name: Publish image and video Node-RED packages
+
+on:
+  push:
+    tags: ['gpt-image-v*', 'nano-banana-v*', 'seedream-v*', 'seedance-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Publish the tagged package
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          package_dir="${GITHUB_REF_NAME%%-v*}"
+          cd "$package_dir"
+          test "$package_dir-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+          npm publish --access public
