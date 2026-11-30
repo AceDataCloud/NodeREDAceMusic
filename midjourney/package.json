@@ -1,6 +1,7 @@
 {
   "name": "@acedatacloud/node-red-midjourney",
   "version": "1.0.0",
+  "private": true,
   "description": "Generate, edit and animate Midjourney images, and retrieve results in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",
@@ -37,9 +38,5 @@
       "acedatacloud-midjourney-generate": "nodes/midjourney-generate.js",
       "acedatacloud-midjourney-task": "nodes/midjourney-task.js"
     }
-  },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org"
   }
 }

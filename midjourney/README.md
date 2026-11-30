@@ -4,12 +4,18 @@
 
 Generate or edit a Midjourney image, animate an image, or retrieve an existing result in a Node-RED flow. Both nodes use one Midjourney account configuration.
 
-## Install
+## Test the candidate
 
-Use Node.js 22+ and Node-RED 4+. In **Manage palette → Install**, search for `@acedatacloud/node-red-midjourney`. For manual installation, run this command in your Node-RED user directory and restart the editor.
+Use Node.js 22+ and Node-RED 4+, with an Ace Data Cloud application that has Midjourney API access. Build the candidate tarball from the repository root.
 
 ```sh
-npm install @acedatacloud/node-red-midjourney
+npm pack ./midjourney
+```
+
+Install the generated tarball in your Node-RED user directory and restart the editor.
+
+```sh
+npm install /path/to/acedatacloud-node-red-midjourney-1.0.0.tgz
 ```
 
 ## Generate and retrieve an image

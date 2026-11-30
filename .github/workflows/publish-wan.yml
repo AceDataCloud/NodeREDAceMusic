@@ -1,8 +1,8 @@
-name: Publish Midjourney and Wan Node-RED packages
+name: Publish Wan Node-RED package
 
 on:
   push:
-    tags: ['midjourney-v*', 'wan-v*']
+    tags: ['wan-v*']
 
 permissions:
   contents: read
@@ -20,10 +20,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Publish the tagged package
+        working-directory: wan
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          package_dir="${GITHUB_REF_NAME%%-v*}"
-          cd "$package_dir"
-          test "$package_dir-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+          test "wan-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
           npm publish --access public
