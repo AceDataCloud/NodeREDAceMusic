@@ -1,0 +1,26 @@
+{
+  "name": "@acedatacloud/node-red-happyhorse",
+  "version": "1.0.0",
+  "description": "Generate and edit HappyHorse videos and retrieve the finished clip in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/happyhorse#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "happyhorse"
+  },
+  "bugs": {"url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"},
+  "keywords": ["node-red", "happyhorse", "video", "acedatacloud"],
+  "files": ["nodes", "lib", "examples", "README.md", "LICENSE"],
+  "engines": {"node": ">=22"},
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-happyhorse-account": "nodes/happyhorse-account.js",
+      "acedatacloud-happyhorse-generate": "nodes/happyhorse-generate.js",
+      "acedatacloud-happyhorse-task": "nodes/happyhorse-task.js"
+    }
+  },
+  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org"}
+}

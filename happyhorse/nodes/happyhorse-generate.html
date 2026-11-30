@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-happyhorse-generate', {
+    category: 'network',
+    color: '#f0d7b4',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-happyhorse-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['original task ID'],
+    icon: 'happyhorse.png',
+    paletteLabel: 'HappyHorse generate',
+    label: function() { return this.name || 'HappyHorse generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-happyhorse-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one HappyHorse request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-happyhorse-generate">
+    <p>Generate or edit a HappyHorse video asynchronously.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A <a href="https://docs.acedata.cloud/openapi/happyhorse.json">HappyHorse video request</a>. Use <code>prompt</code> for text-to-video, or set <code>action</code> and supply media fields for <code>image_to_video</code>, <code>reference_to_video</code>, or <code>video_edit</code>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Save it and pass it to <strong>HappyHorse task</strong>.</dd>
+    </dl>
+    <p>Check application history before repeating a submission if its result is uncertain. A Catch node receives request errors.</p>
+</script>

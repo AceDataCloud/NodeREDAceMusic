@@ -1,0 +1,190 @@
+[
+  {
+    "id": "hh-video-example",
+    "type": "tab",
+    "label": "Generate and check a HappyHorse video",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "hh-account",
+    "type": "acedatacloud-happyhorse-account",
+    "name": "HappyHorse"
+  },
+  {
+    "id": "hh-idea",
+    "type": "inject",
+    "z": "hh-video-example",
+    "name": "Video idea",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"prompt\":\"A white horse walks past a pine forest at sunrise\",\"resolution\":\"720P\",\"duration\":5}",
+    "payloadType": "json",
+    "x": 145,
+    "y": 100,
+    "wires": [
+      [
+        "hh-submit"
+      ]
+    ]
+  },
+  {
+    "id": "hh-submit",
+    "type": "acedatacloud-happyhorse-generate",
+    "z": "hh-video-example",
+    "name": "",
+    "account": "hh-account",
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "hh-id",
+        "hh-delay"
+      ]
+    ]
+  },
+  {
+    "id": "hh-id",
+    "type": "debug",
+    "z": "hh-video-example",
+    "name": "Original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 575,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "hh-delay",
+    "type": "delay",
+    "z": "hh-video-example",
+    "name": "Wait 60 seconds",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "x": 570,
+    "y": 125,
+    "wires": [
+      [
+        "hh-task"
+      ]
+    ]
+  },
+  {
+    "id": "hh-existing",
+    "type": "inject",
+    "z": "hh-video-example",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "str",
+    "x": 145,
+    "y": 225,
+    "wires": [
+      [
+        "hh-task"
+      ]
+    ]
+  },
+  {
+    "id": "hh-task",
+    "type": "acedatacloud-happyhorse-task",
+    "z": "hh-video-example",
+    "name": "",
+    "account": "hh-account",
+    "x": 790,
+    "y": 145,
+    "wires": [
+      [
+        "hh-video"
+      ],
+      [
+        "hh-pending"
+      ]
+    ]
+  },
+  {
+    "id": "hh-video",
+    "type": "debug",
+    "z": "hh-video-example",
+    "name": "Finished video",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1005,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "hh-pending",
+    "type": "debug",
+    "z": "hh-video-example",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1000,
+    "y": 170,
+    "wires": []
+  },
+  {
+    "id": "hh-catch",
+    "type": "catch",
+    "z": "hh-video-example",
+    "name": "HappyHorse errors",
+    "scope": [
+      "hh-submit",
+      "hh-task"
+    ],
+    "uncaught": false,
+    "x": 350,
+    "y": 320,
+    "wires": [
+      [
+        "hh-errors"
+      ]
+    ]
+  },
+  {
+    "id": "hh-errors",
+    "type": "debug",
+    "z": "hh-video-example",
+    "name": "Error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 555,
+    "y": 320,
+    "wires": []
+  }
+]
