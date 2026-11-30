@@ -8,6 +8,8 @@ For audio, image and video generation and task lookup across ten services, insta
 
 For independent video integrations, see [Kling for Node-RED](kling) and [Hailuo for Node-RED](hailuo). Standalone packages are also available for [Flux](flux), [Qwen Image](qwen-image), and [Fish Audio](fish-audio), [Luma](luma), [Short URL](short-url), and [MiniMax H3](minimax).
 
+The independently installed chat nodes cover [OpenAI Chat](openai-chat), [Claude Messages](claude), and [Gemini Generate Content](gemini).
+
 ## Install
 
 In **Manage palette → Install**, search for `@acedatacloud/node-red-acemusic`. For manual installation, run the following command in your Node-RED user directory and restart Node-RED:

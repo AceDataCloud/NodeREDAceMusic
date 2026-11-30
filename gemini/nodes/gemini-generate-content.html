@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-gemini-generate-content', {
+    category: 'network',
+    color: '#d2ede6',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-gemini-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['provider response'],
+    icon: 'gemini.png',
+    paletteLabel: 'Gemini Generate Content',
+    label: function() { return this.name || 'Gemini Generate Content'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-gemini-generate-content">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one non-streaming request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-gemini-generate-content">
+    <p>Call the native Ace Data Cloud Gemini Generate Content API from a Node-RED flow.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Set <code>model</code> to a published Gemini chat model and supply the native <code>contents</code> array. The node places the model in the request path. See the <a href="https://docs.acedata.cloud/openapi/gemini.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The provider's JSON response, including its response content and usage when supplied.</dd>
+    </dl>
+    <p>A Catch node receives validation and request errors.</p>
+</script>

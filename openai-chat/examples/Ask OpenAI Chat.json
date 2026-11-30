@@ -1,0 +1,59 @@
+[
+  {
+    "id": "openai-chat-flow",
+    "type": "tab",
+    "label": "Ask OpenAI Chat"
+  },
+  {
+    "id": "openai-chat-account",
+    "type": "acedatacloud-openai-chat-account",
+    "name": "OpenAI Chat"
+  },
+  {
+    "id": "openai-chat-input",
+    "type": "inject",
+    "z": "openai-chat-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"gpt-4.1-mini\", \"messages\": [{\"role\": \"user\", \"content\": \"Explain a rainbow in one sentence.\"}]}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "openai-chat-run"
+      ]
+    ]
+  },
+  {
+    "id": "openai-chat-run",
+    "type": "acedatacloud-openai-chat-completions",
+    "z": "openai-chat-flow",
+    "account": "openai-chat-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "openai-chat-result"
+      ]
+    ]
+  },
+  {
+    "id": "openai-chat-result",
+    "type": "debug",
+    "z": "openai-chat-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]

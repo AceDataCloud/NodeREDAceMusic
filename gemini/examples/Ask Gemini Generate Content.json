@@ -1,0 +1,59 @@
+[
+  {
+    "id": "gemini-flow",
+    "type": "tab",
+    "label": "Ask Gemini Generate Content"
+  },
+  {
+    "id": "gemini-account",
+    "type": "acedatacloud-gemini-account",
+    "name": "Gemini Generate Content"
+  },
+  {
+    "id": "gemini-input",
+    "type": "inject",
+    "z": "gemini-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"gemini-3.5-flash\", \"contents\": [{\"role\": \"user\", \"parts\": [{\"text\": \"Explain a rainbow in one sentence.\"}]}], \"generationConfig\": {\"maxOutputTokens\": 1024}}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "gemini-run"
+      ]
+    ]
+  },
+  {
+    "id": "gemini-run",
+    "type": "acedatacloud-gemini-generate-content",
+    "z": "gemini-flow",
+    "account": "gemini-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "gemini-result"
+      ]
+    ]
+  },
+  {
+    "id": "gemini-result",
+    "type": "debug",
+    "z": "gemini-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]

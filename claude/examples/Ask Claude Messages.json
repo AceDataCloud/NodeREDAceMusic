@@ -1,0 +1,59 @@
+[
+  {
+    "id": "claude-flow",
+    "type": "tab",
+    "label": "Ask Claude Messages"
+  },
+  {
+    "id": "claude-account",
+    "type": "acedatacloud-claude-account",
+    "name": "Claude Messages"
+  },
+  {
+    "id": "claude-input",
+    "type": "inject",
+    "z": "claude-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"claude-sonnet-4-6\", \"max_tokens\": 256, \"messages\": [{\"role\": \"user\", \"content\": \"Explain a rainbow in one sentence.\"}]}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "claude-run"
+      ]
+    ]
+  },
+  {
+    "id": "claude-run",
+    "type": "acedatacloud-claude-messages",
+    "z": "claude-flow",
+    "account": "claude-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "claude-result"
+      ]
+    ]
+  },
+  {
+    "id": "claude-result",
+    "type": "debug",
+    "z": "claude-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]
