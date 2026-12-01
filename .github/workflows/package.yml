@@ -35,6 +35,9 @@ jobs:
       - run: npm pack ./gemini --dry-run
       - run: npm pack ./localization --dry-run
       - run: npm pack ./producer --dry-run
+      - run: npm pack ./kimi --dry-run
+      - run: npm pack ./deepseek --dry-run
+      - run: npm pack ./aichat --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:

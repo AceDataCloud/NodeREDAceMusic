@@ -1,0 +1,59 @@
+[
+  {
+    "id": "kimi-flow",
+    "type": "tab",
+    "label": "Ask Kimi Chat"
+  },
+  {
+    "id": "kimi-account",
+    "type": "acedatacloud-kimi-account",
+    "name": "Kimi Chat"
+  },
+  {
+    "id": "kimi-input",
+    "type": "inject",
+    "z": "kimi-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"kimi-k3\", \"messages\": [{\"role\": \"user\", \"content\": \"Explain a rainbow in one sentence.\"}]}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "kimi-run"
+      ]
+    ]
+  },
+  {
+    "id": "kimi-run",
+    "type": "acedatacloud-kimi-completions",
+    "z": "kimi-flow",
+    "account": "kimi-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "kimi-result"
+      ]
+    ]
+  },
+  {
+    "id": "kimi-result",
+    "type": "debug",
+    "z": "kimi-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]
