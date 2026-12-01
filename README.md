@@ -20,6 +20,8 @@ Independent workflow packages also cover [WebExtrator](webextrator), [Tripo 3D](
 
 [Midjourney for Node-RED](midjourney) is a standalone image and video workflow for applications with existing Midjourney API access.
 
+[Face Transform for Node-RED](face-transform) is a standalone integration for applications with existing Face Transform API access.
+
 ## Install
 
 In **Manage palette → Install**, search for `@acedatacloud/node-red-acemusic`. For manual installation, run the following command in your Node-RED user directory and restart Node-RED:

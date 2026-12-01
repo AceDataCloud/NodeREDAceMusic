@@ -1,0 +1,15 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-face-transform-account', {
+    category: 'config',
+    defaults: { name: { value: '' } },
+    credentials: { token: { type: 'password', required: true } },
+    label: function() { return this.name || 'Face Transform'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-face-transform-account">
+    <div class="form-row"><label for="node-config-input-name">Name</label><input id="node-config-input-name" type="text" placeholder="Face Transform"></div>
+    <div class="form-row"><label for="node-config-input-token">Token</label><input id="node-config-input-token" type="password" autocomplete="new-password"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-face-transform-account">
+    <p>Use an Ace Data Cloud application that already has Face Transform API access. Copy its token from <a href="https://platform.acedata.cloud/console/applications?utm_source=node-red&amp;utm_medium=referral&amp;utm_campaign=evergreen">Ace Data Cloud Applications</a> and enter the raw value. Node-RED stores it as a password credential.</p>
+</script>
