@@ -1,6 +1,6 @@
 {
   "name": "@acedatacloud/node-red-aichat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Start, continue, and retrieve an Ace Chat conversation in a Node-RED flow.",
   "license": "MIT",
   "author": "Ace Data Cloud",
