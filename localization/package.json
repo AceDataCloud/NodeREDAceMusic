@@ -1,0 +1,42 @@
+{
+  "name": "@acedatacloud/node-red-localization",
+  "version": "1.0.0",
+  "description": "Translate Markdown and JSON into a target language with Ace Data Cloud Localization in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/localization#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "localization"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "localization",
+    "translation",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-localization-account": "nodes/localization-account.js",
+      "acedatacloud-localization-translate": "nodes/localization-translate.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

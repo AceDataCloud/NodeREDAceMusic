@@ -1,0 +1,41 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-producer-assets', {
+    category: 'network',
+    color: '#e8daf3',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-producer-account', required: true },
+        operation: { value: 'lyrics', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ["operation data"],
+    icon: 'producer.png',
+    paletteLabel: 'Producer assets',
+    label: function() { return this.name || 'Producer assets'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-producer-assets">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-row">
+        <label for="node-input-operation">Operation</label>
+        <select id="node-input-operation">
+            <option value="lyrics">Generate lyrics</option>
+            <option value="upload">Upload reference audio</option>
+            <option value="wav">Get WAV download</option>
+            <option value="videos">Get video download</option>
+        </select>
+    </div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-producer-assets">
+    <p>Run the operation selected in the editor.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>For upload, send an object with <code>audio_url</code>. For lyrics, send <code>prompt</code>. For WAV and video, send <code>audio_id</code>. See the <a href="https://docs.acedata.cloud/openapi/producer.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The API data for the operation. Upload returns the audio ID, Lyrics returns the lyrics record, and WAV and video return the respective download links. Each request may use Credits.</p>
+    <p>Connect a Catch node to route request errors. The node sends each request once.</p>
+</script>

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "producer-example",
+    "type": "tab",
+    "label": "Check an existing Producer task"
+  },
+  {
+    "id": "producer-example-account",
+    "type": "acedatacloud-producer-account",
+    "name": ""
+  },
+  {
+    "id": "producer-example-input",
+    "type": "inject",
+    "z": "producer-example",
+    "name": "Existing task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "x": 150,
+    "y": 100,
+    "payload": "replace-with-original-task-id",
+    "payloadType": "str",
+    "wires": [
+      [
+        "producer-example-run"
+      ]
+    ]
+  },
+  {
+    "id": "producer-example-run",
+    "type": "acedatacloud-producer-task",
+    "z": "producer-example",
+    "name": "",
+    "account": "producer-example-account",
+    "x": 370,
+    "y": 100,
+    "wires": [
+      [
+        "producer-example-output-0"
+      ],
+      [
+        "producer-example-output-1"
+      ]
+    ]
+  },
+  {
+    "id": "producer-example-output-0",
+    "type": "debug",
+    "z": "producer-example",
+    "name": "Completed task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 600,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "producer-example-output-1",
+    "type": "debug",
+    "z": "producer-example",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 600,
+    "y": 140,
+    "wires": []
+  }
+]

@@ -1,0 +1,31 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-localization-translate', {
+    category: 'network',
+    color: '#d9eaff',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-localization-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ["translation"],
+    icon: 'localization.png',
+    paletteLabel: 'Localization translate',
+    label: function() { return this.name || 'Localization translate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-localization-translate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-localization-translate">
+    <p>Translate Markdown or a JSON object into a supported locale.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>An object with <code>input</code>, <code>locale</code>, <code>extension</code> (<code>md</code> or <code>json</code>), and optional <code>model</code>. See the <a href="https://docs.acedata.cloud/openapi/localization.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The translated Markdown or JSON is in <code>msg.payload.data</code>. The result also includes the locale and model when supplied.</p>
+    <p>Connect a Catch node to route request errors. The node sends each request once.</p>
+</script>

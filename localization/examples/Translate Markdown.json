@@ -1,0 +1,61 @@
+[
+  {
+    "id": "localization-example",
+    "type": "tab",
+    "label": "Translate Markdown"
+  },
+  {
+    "id": "localization-example-account",
+    "type": "acedatacloud-localization-account",
+    "name": ""
+  },
+  {
+    "id": "localization-example-input",
+    "type": "inject",
+    "z": "localization-example",
+    "name": "Translate text",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "x": 150,
+    "y": 100,
+    "payload": "{\"input\": \"# Welcome\", \"locale\": \"fr\", \"extension\": \"md\"}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "localization-example-run"
+      ]
+    ]
+  },
+  {
+    "id": "localization-example-run",
+    "type": "acedatacloud-localization-translate",
+    "z": "localization-example",
+    "name": "",
+    "account": "localization-example-account",
+    "x": 370,
+    "y": 100,
+    "wires": [
+      [
+        "localization-example-output-0"
+      ]
+    ]
+  },
+  {
+    "id": "localization-example-output-0",
+    "type": "debug",
+    "z": "localization-example",
+    "name": "Translation",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 600,
+    "y": 80,
+    "wires": []
+  }
+]

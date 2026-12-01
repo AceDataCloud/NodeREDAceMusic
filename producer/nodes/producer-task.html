@@ -1,0 +1,31 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-producer-task', {
+    category: 'network',
+    color: '#e8daf3',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-producer-account', required: true }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ["finished result", "pending task"],
+    icon: 'producer.png',
+    paletteLabel: 'Producer task',
+    label: function() { return this.name || 'Producer task'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-producer-task">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-producer-task">
+    <p>Check the original Producer task once.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID from Producer generate or application history. See the <a href="https://docs.acedata.cloud/openapi/producer.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The first output carries a completed task with HTTPS media in <code>msg.payload.tracks</code>. The second output carries a pending task. Use its <code>msg.payload.id</code> for a later lookup.</p>
+    <p>Connect a Catch node to route request errors. The node sends each request once.</p>
+</script>
