@@ -8,22 +8,28 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [localization, producer]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Download exact packages from official npm and check their provenance
+      - name: Download the exact package from official npm and check its provenance
+        env:
+          PRODUCT: ${{ matrix.product }}
         run: |
           set -euo pipefail
           export npm_config_userconfig="$RUNNER_TEMP/blank.npmrc"
           touch "$npm_config_userconfig"
           mkdir -p "$RUNNER_TEMP/public-npm/source"
-          for product in localization producer; do
+          for product in "$PRODUCT"; do
             package="@acedatacloud/node-red-$product@1.0.0"
             metadata="$RUNNER_TEMP/public-npm/$product.json"
             for attempt in {1..18}; do
-              if npm view "$package" --fetch-retries=0 --json --registry=https://registry.npmjs.org > "$metadata" &&
+              if npm view "$package" --prefer-online --fetch-retries=0 --json --registry=https://registry.npmjs.org > "$metadata" &&
                  jq -e '.version == "1.0.0" and .gitHead == "226e7ac1755632f0fcc406c2b1100820250936cf"' "$metadata" >/dev/null; then
                 break
               fi
@@ -42,5 +48,5 @@ jobs:
           rm -r "$RUNNER_TEMP/public-npm/source"
       - uses: actions/upload-artifact@v4
         with:
-          name: verified-public-npm-downloads
+          name: verified-public-npm-${{ matrix.product }}
           path: ${{ runner.temp }}/public-npm
