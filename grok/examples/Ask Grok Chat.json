@@ -1,0 +1,59 @@
+[
+  {
+    "id": "grok-flow",
+    "type": "tab",
+    "label": "Ask Grok Chat"
+  },
+  {
+    "id": "grok-account",
+    "type": "acedatacloud-grok-account",
+    "name": "Grok Chat"
+  },
+  {
+    "id": "grok-input",
+    "type": "inject",
+    "z": "grok-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"grok-4.7\", \"messages\": [{\"role\": \"user\", \"content\": \"Explain a rainbow in one sentence.\"}]}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "grok-run"
+      ]
+    ]
+  },
+  {
+    "id": "grok-run",
+    "type": "acedatacloud-grok-completions",
+    "z": "grok-flow",
+    "account": "grok-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "grok-result"
+      ]
+    ]
+  },
+  {
+    "id": "grok-result",
+    "type": "debug",
+    "z": "grok-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]

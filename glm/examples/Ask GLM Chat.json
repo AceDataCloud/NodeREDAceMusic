@@ -1,0 +1,59 @@
+[
+  {
+    "id": "glm-flow",
+    "type": "tab",
+    "label": "Ask GLM Chat"
+  },
+  {
+    "id": "glm-account",
+    "type": "acedatacloud-glm-account",
+    "name": "GLM Chat"
+  },
+  {
+    "id": "glm-input",
+    "type": "inject",
+    "z": "glm-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"glm-5.3\", \"messages\": [{\"role\": \"user\", \"content\": \"Explain a rainbow in one sentence.\"}]}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "glm-run"
+      ]
+    ]
+  },
+  {
+    "id": "glm-run",
+    "type": "acedatacloud-glm-completions",
+    "z": "glm-flow",
+    "account": "glm-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "glm-result"
+      ]
+    ]
+  },
+  {
+    "id": "glm-result",
+    "type": "debug",
+    "z": "glm-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]

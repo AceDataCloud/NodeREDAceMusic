@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-mimo-completions', {
+    category: 'network',
+    color: '#d2ede6',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-mimo-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['provider response'],
+    icon: 'mimo.png',
+    paletteLabel: 'MiMo Chat',
+    label: function() { return this.name || 'MiMo Chat'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-mimo-completions">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one non-streaming request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-mimo-completions">
+    <p>Call Ace Data Cloud MiMo Chat Completions from a Node-RED flow.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Set <code>model</code> to a published MiMo model and supply the <code>messages</code> array. See the <a href="https://docs.acedata.cloud/openapi/mimo.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The provider's JSON response, including its response content and usage when supplied.</dd>
+    </dl>
+    <p>A Catch node receives validation and request errors.</p>
+</script>
