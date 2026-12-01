@@ -41,6 +41,8 @@ jobs:
       - run: npm pack ./grok --dry-run
       - run: npm pack ./glm --dry-run
       - run: npm pack ./mimo --dry-run
+      - run: npm pack ./dreamina --dry-run
+      - run: npm pack ./maestro --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:

@@ -14,6 +14,8 @@ Other standalone nodes cover [Localization](localization) for Markdown and JSON 
 
 Independent chat nodes also cover [Kimi](kimi), [DeepSeek](deepseek), [Ace Chat conversations](aichat), [Grok](grok), [GLM](glm), and [MiMo](mimo).
 
+[Dreamina](dreamina) generates talking-photo videos. [Maestro](maestro) produces or edits videos from a brief. Both standalone workflows can look up their original tasks.
+
 ## Install
 
 In **Manage palette → Install**, search for `@acedatacloud/node-red-acemusic`. For manual installation, run the following command in your Node-RED user directory and restart Node-RED:

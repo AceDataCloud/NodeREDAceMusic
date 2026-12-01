@@ -1,0 +1,31 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-maestro-generate', {
+    category: 'network',
+    color: '#d0eee8',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-maestro-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ["original task ID"],
+    icon: 'maestro.png',
+    paletteLabel: 'Maestro generate',
+    label: function() { return this.name || 'Maestro generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-maestro-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-maestro-generate">
+    <p>Submit one Maestro video request. Generation may use Credits.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Set <code>prompt</code> to the production brief. To edit, remix, or extend, supply <code>action</code> and the original source <code>ref_task_id</code>. See the <a href="https://docs.acedata.cloud/openapi/maestro.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The original task ID as a string. Save it before any further lookup, and check application history before repeating an uncertain submission.</p>
+    <p>Connect a Catch node for request errors or failed tasks. Each input sends one request.</p>
+</script>

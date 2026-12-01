@@ -1,0 +1,78 @@
+[
+  {
+    "id": "dreamina-existing-task",
+    "type": "tab",
+    "label": "Check an existing Dreamina task"
+  },
+  {
+    "id": "dreamina-example-account",
+    "type": "acedatacloud-dreamina-account",
+    "name": ""
+  },
+  {
+    "id": "dreamina-inject",
+    "type": "inject",
+    "z": "dreamina-existing-task",
+    "name": "Original task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "replace-with-original-task-id",
+    "payloadType": "str",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "dreamina-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "dreamina-example-task",
+    "type": "acedatacloud-dreamina-task",
+    "z": "dreamina-existing-task",
+    "name": "",
+    "account": "dreamina-example-account",
+    "x": 360,
+    "y": 100,
+    "wires": [
+      [
+        "dreamina-completed"
+      ],
+      [
+        "dreamina-pending"
+      ]
+    ]
+  },
+  {
+    "id": "dreamina-completed",
+    "type": "debug",
+    "z": "dreamina-existing-task",
+    "name": "Completed task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 600,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "dreamina-pending",
+    "type": "debug",
+    "z": "dreamina-existing-task",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 600,
+    "y": 140,
+    "wires": []
+  }
+]
