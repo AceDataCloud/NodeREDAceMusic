@@ -1,8 +1,7 @@
 {
   "name": "@acedatacloud/node-red-midjourney",
   "version": "1.0.0",
-  "private": true,
-  "description": "Generate, edit and animate Midjourney images, and retrieve results in Node-RED.",
+  "description": "Generate, edit and animate Midjourney images in Node-RED with an Ace Data Cloud key that has Midjourney access.",
   "license": "MIT",
   "author": "Ace Data Cloud",
   "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/midjourney#readme",
