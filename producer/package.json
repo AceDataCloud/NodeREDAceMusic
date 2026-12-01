@@ -1,0 +1,45 @@
+{
+  "name": "@acedatacloud/node-red-producer",
+  "version": "1.0.0",
+  "description": "Generate and edit Producer songs, check existing tasks, and retrieve audio assets in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/producer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "producer"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "producer",
+    "music",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-producer-account": "nodes/producer-account.js",
+      "acedatacloud-producer-generate": "nodes/producer-generate.js",
+      "acedatacloud-producer-task": "nodes/producer-task.js",
+      "acedatacloud-producer-assets": "nodes/producer-assets.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
