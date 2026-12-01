@@ -16,6 +16,8 @@ Independent chat nodes also cover [Kimi](kimi), [DeepSeek](deepseek), [Ace Chat 
 
 [Dreamina](dreamina) generates talking-photo videos. [Maestro](maestro) produces or edits videos from a brief. Both standalone workflows can look up their original tasks.
 
+Independent workflow packages also cover [WebExtrator](webextrator), [Tripo 3D](tripo), and [Digital Human](digitalhuman).
+
 ## Install
 
 In **Manage palette → Install**, search for `@acedatacloud/node-red-acemusic`. For manual installation, run the following command in your Node-RED user directory and restart Node-RED:

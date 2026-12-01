@@ -1,0 +1,31 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-tripo-task', {
+    category: 'network',
+    color: '#e5d9fa',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-tripo-account', required: true }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ["finished result", "pending task"],
+    icon: 'tripo.png',
+    paletteLabel: 'Tripo 3D task',
+    label: function() { return this.name || 'Tripo 3D task'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-tripo-task">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-tripo-task">
+    <p>Look up the original Tripo 3D task once.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original Tripo 3D task ID from the generate node or application history. See the <a href="https://docs.acedata.cloud/openapi/tripo.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The first output carries a finished task with HTTPS model links in <code>msg.payload.result.models</code>. The second carries a pending or temporarily unavailable task with the same <code>msg.payload.id</code>.</p>
+    <p>Connect a Catch node for request errors or failed tasks. Each input sends one request.</p>
+</script>

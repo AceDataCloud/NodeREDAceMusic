@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-webextrator",
+  "version": "1.0.0",
+  "description": "Extract or render a public web page and retrieve the original task in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/webextrator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "webextrator"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "webextrator",
+    "web",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-webextrator-account": "nodes/webextrator-account.js",
+      "acedatacloud-webextrator-generate": "nodes/webextrator-generate.js",
+      "acedatacloud-webextrator-task": "nodes/webextrator-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
