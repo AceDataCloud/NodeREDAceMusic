@@ -92,14 +92,14 @@ for (const service of services) {
     const responses = [
       {},
       { id, response: { task_id: 'unrelated-task' } },
-      { id, finished_at: 1700000000, response: { success: false, error: 'private' } },
+      { id, finished_at: 1700000000, response: { success: false, error: 'private upstream task diagnostic' } },
       { id, finished_at: 1700000000, response: { success: true, video_url: 'https://a:b@example.org/video' } }
     ];
     t.mock.method(globalThis, 'fetch', async () => Response.json(responses.shift()));
     for (const message of [/No matching/, /does not match/, /task failed/, /has no/]) {
       const output = await observe('task', 'errors', { payload: id });
       assert.match(output.error.message, message);
-      assert.ok(!JSON.stringify(output).includes('private'));
+      assert.ok(!JSON.stringify(output).includes('private upstream task diagnostic'));
     }
   });
 
@@ -134,6 +134,24 @@ test('Midjourney uses the image ID for a follow-up action', async t => {
   const output = await observe('generate', 'accepted', { payload });
   assert.equal(output.payload, 'upscale-fixture');
   assert.deepEqual(JSON.parse(fetch.mock.calls[0].arguments[1].body), { ...payload, async: true });
+});
+
+test('Midjourney sends access denials to Catch for both operations without retrying', async t => {
+  await load('midjourney');
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ detail: 'restricted service diagnostics' }, { status: 403 })
+  );
+  const payload = { prompt: 'A lantern floating on a lake' };
+  const rejectedGeneration = await observe('generate', 'errors', { payload });
+  const rejectedLookup = await observe('task', 'errors', { payload: 'original-task' });
+  for (const rejection of [rejectedGeneration, rejectedLookup]) {
+    assert.match(rejection.error.message, /HTTP 403/);
+    assert.ok(!JSON.stringify(rejection).includes('restricted service diagnostics'));
+  }
+  assert.deepEqual(fetch.mock.calls.map(({ arguments: [url] }) => url), [
+    'https://api.acedata.cloud/midjourney/imagine',
+    'https://api.acedata.cloud/midjourney/tasks'
+  ]);
 });
 
 test('Midjourney supports edits and preserves split images', async t => {

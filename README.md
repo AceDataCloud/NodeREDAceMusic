@@ -18,6 +18,8 @@ Independent chat nodes also cover [Kimi](kimi), [DeepSeek](deepseek), [Ace Chat 
 
 Independent workflow packages also cover [WebExtrator](webextrator), [Tripo 3D](tripo), and [Digital Human](digitalhuman).
 
+[Midjourney for Node-RED](midjourney) is a standalone image and video workflow for applications with existing Midjourney API access.
+
 ## Install
 
 In **Manage palette → Install**, search for `@acedatacloud/node-red-acemusic`. For manual installation, run the following command in your Node-RED user directory and restart Node-RED:
