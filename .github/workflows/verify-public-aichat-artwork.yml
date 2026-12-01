@@ -1,0 +1,52 @@
+name: Validate published Ace Chat artwork Node-RED packages
+on:
+  push:
+    branches: [ci/node-red-aichat-artwork-public-20261201]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [aichat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download the exact package from official npm and check its provenance
+        env:
+          PRODUCT: ${{ matrix.product }}
+        run: |
+          set -euo pipefail
+          export npm_config_userconfig="$RUNNER_TEMP/blank.npmrc"
+          touch "$npm_config_userconfig"
+          mkdir -p "$RUNNER_TEMP/public-npm/source"
+          for product in "$PRODUCT"; do
+            package="@acedatacloud/node-red-$product@1.0.1"
+            metadata="$RUNNER_TEMP/public-npm/$product.json"
+            for attempt in {1..36}; do
+              if npm view "$package" --prefer-online --fetch-retries=0 --json --registry=https://registry.npmjs.org > "$metadata" &&
+                 jq -e '.version == "1.0.1" and .gitHead == "51cc141af7eeb6b4ea5b79519f82d910cbf75dc3"' "$metadata" >/dev/null; then
+                break
+              fi
+              test "$attempt" -lt 36
+              sleep 10
+            done
+            asset="acedatacloud-node-red-$product-1.0.1.tgz"
+            npm pack "$package" --registry=https://registry.npmjs.org --pack-destination "$RUNNER_TEMP/public-npm" --json
+            npm pack "./$product" --pack-destination "$RUNNER_TEMP/public-npm/source" --json
+            cmp "$RUNNER_TEMP/public-npm/$asset" "$RUNNER_TEMP/public-npm/source/$asset"
+            test "$(sha1sum "$RUNNER_TEMP/public-npm/$asset" | cut -d' ' -f1)" = "$(jq -r '.dist.shasum' "$metadata")"
+            actual="$(openssl dgst -sha512 -binary "$RUNNER_TEMP/public-npm/$asset" | openssl base64 -A)"
+            test "sha512-$actual" = "$(jq -r '.dist.integrity' "$metadata")"
+            sha256sum "$RUNNER_TEMP/public-npm/$asset"
+          done
+          rm -r "$RUNNER_TEMP/public-npm/source"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-public-npm-${{ matrix.product }}
+          path: ${{ runner.temp }}/public-npm
