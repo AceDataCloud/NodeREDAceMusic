@@ -38,6 +38,9 @@ jobs:
       - run: npm pack ./kimi --dry-run
       - run: npm pack ./deepseek --dry-run
       - run: npm pack ./aichat --dry-run
+      - run: npm pack ./grok --dry-run
+      - run: npm pack ./glm --dry-run
+      - run: npm pack ./mimo --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "mimo-flow",
+    "type": "tab",
+    "label": "Ask MiMo Chat"
+  },
+  {
+    "id": "mimo-account",
+    "type": "acedatacloud-mimo-account",
+    "name": "MiMo Chat"
+  },
+  {
+    "id": "mimo-input",
+    "type": "inject",
+    "z": "mimo-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"mimo-v2.6-flash\", \"messages\": [{\"role\": \"user\", \"content\": \"Explain a rainbow in one sentence.\"}]}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "mimo-run"
+      ]
+    ]
+  },
+  {
+    "id": "mimo-run",
+    "type": "acedatacloud-mimo-completions",
+    "z": "mimo-flow",
+    "account": "mimo-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "mimo-result"
+      ]
+    ]
+  },
+  {
+    "id": "mimo-result",
+    "type": "debug",
+    "z": "mimo-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]

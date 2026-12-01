@@ -2,7 +2,7 @@ name: Publish standalone Node-RED packages
 
 on:
   push:
-    tags: ['gpt-image-v*', 'nano-banana-v*', 'seedream-v*', 'seedance-v*', 'flux-v*', 'qwen-image-v*', 'fish-audio-v*', 'luma-v*', 'short-url-v*', 'minimax-v*', 'openai-chat-v*', 'claude-v*', 'gemini-v*', 'localization-v*', 'producer-v*', 'kimi-v*', 'deepseek-v*', 'aichat-v*']
+    tags: ['gpt-image-v*', 'nano-banana-v*', 'seedream-v*', 'seedance-v*', 'flux-v*', 'qwen-image-v*', 'fish-audio-v*', 'luma-v*', 'short-url-v*', 'minimax-v*', 'openai-chat-v*', 'claude-v*', 'gemini-v*', 'localization-v*', 'producer-v*', 'kimi-v*', 'deepseek-v*', 'aichat-v*', 'grok-v*', 'glm-v*', 'mimo-v*']
 
 permissions:
   contents: read

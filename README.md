@@ -12,7 +12,7 @@ The independently installed chat nodes cover [OpenAI Chat](openai-chat), [Claude
 
 Other standalone nodes cover [Localization](localization) for Markdown and JSON translation and [Producer](producer) for music generation, task lookup, and audio assets.
 
-Independent chat nodes also cover [Kimi](kimi), [DeepSeek](deepseek), and [Ace Chat conversations](aichat).
+Independent chat nodes also cover [Kimi](kimi), [DeepSeek](deepseek), [Ace Chat conversations](aichat), [Grok](grok), [GLM](glm), and [MiMo](mimo).
 
 ## Install
 
