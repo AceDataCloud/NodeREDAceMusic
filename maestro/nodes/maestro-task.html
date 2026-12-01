@@ -1,0 +1,31 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-maestro-task', {
+    category: 'network',
+    color: '#d0eee8',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-maestro-account', required: true }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ["finished result", "pending task"],
+    icon: 'maestro.png',
+    paletteLabel: 'Maestro task',
+    label: function() { return this.name || 'Maestro task'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-maestro-task">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-maestro-task">
+    <p>Look up the original Maestro task once.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt>
+        <dd>The original Maestro task ID from the generate node or application history. See the <a href="https://docs.acedata.cloud/openapi/maestro.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The first output carries final videos in <code>msg.payload.result.variants</code>. The second carries the same <code>msg.payload.id</code>, the pending pipeline status and available progress.</p>
+    <p>Connect a Catch node for request errors or failed tasks. Each input sends one request.</p>
+</script>

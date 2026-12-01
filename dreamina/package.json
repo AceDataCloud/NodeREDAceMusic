@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-dreamina",
+  "version": "1.0.0",
+  "description": "Create talking videos from a photo and audio and retrieve the original Dreamina task in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/dreamina#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "dreamina"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "dreamina",
+    "video",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-dreamina-account": "nodes/dreamina-account.js",
+      "acedatacloud-dreamina-generate": "nodes/dreamina-generate.js",
+      "acedatacloud-dreamina-task": "nodes/dreamina-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

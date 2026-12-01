@@ -1,0 +1,78 @@
+[
+  {
+    "id": "maestro-existing-task",
+    "type": "tab",
+    "label": "Check an existing Maestro task"
+  },
+  {
+    "id": "maestro-example-account",
+    "type": "acedatacloud-maestro-account",
+    "name": ""
+  },
+  {
+    "id": "maestro-inject",
+    "type": "inject",
+    "z": "maestro-existing-task",
+    "name": "Original task ID",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "replace-with-original-task-id",
+    "payloadType": "str",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "maestro-example-task"
+      ]
+    ]
+  },
+  {
+    "id": "maestro-example-task",
+    "type": "acedatacloud-maestro-task",
+    "z": "maestro-existing-task",
+    "name": "",
+    "account": "maestro-example-account",
+    "x": 360,
+    "y": 100,
+    "wires": [
+      [
+        "maestro-completed"
+      ],
+      [
+        "maestro-pending"
+      ]
+    ]
+  },
+  {
+    "id": "maestro-completed",
+    "type": "debug",
+    "z": "maestro-existing-task",
+    "name": "Completed task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 600,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "maestro-pending",
+    "type": "debug",
+    "z": "maestro-existing-task",
+    "name": "Pending task",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 600,
+    "y": 140,
+    "wires": []
+  }
+]

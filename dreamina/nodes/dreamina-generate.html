@@ -1,0 +1,31 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-dreamina-generate', {
+    category: 'network',
+    color: '#e5d9fa',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-dreamina-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ["original task ID"],
+    icon: 'dreamina.png',
+    paletteLabel: 'Dreamina generate',
+    label: function() { return this.name || 'Dreamina generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-dreamina-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-dreamina-generate">
+    <p>Submit one Dreamina video request. Generation may use Credits.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Set <code>image_url</code> and <code>audio_url</code> to media you have permission to use. Optional fields include <code>prompt</code> and <code>mask_url</code>. See the <a href="https://docs.acedata.cloud/openapi/dreamina.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The original task ID as a string. Save it before any further lookup, and check application history before repeating an uncertain submission.</p>
+    <p>Connect a Catch node for request errors or failed tasks. Each input sends one request.</p>
+</script>
