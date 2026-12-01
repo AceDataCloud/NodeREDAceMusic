@@ -1,0 +1,59 @@
+[
+  {
+    "id": "deepseek-flow",
+    "type": "tab",
+    "label": "Ask DeepSeek Chat"
+  },
+  {
+    "id": "deepseek-account",
+    "type": "acedatacloud-deepseek-account",
+    "name": "DeepSeek Chat"
+  },
+  {
+    "id": "deepseek-input",
+    "type": "inject",
+    "z": "deepseek-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"deepseek-v4-flash\", \"messages\": [{\"role\": \"user\", \"content\": \"Explain a rainbow in one sentence.\"}]}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "deepseek-run"
+      ]
+    ]
+  },
+  {
+    "id": "deepseek-run",
+    "type": "acedatacloud-deepseek-completions",
+    "z": "deepseek-flow",
+    "account": "deepseek-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "deepseek-result"
+      ]
+    ]
+  },
+  {
+    "id": "deepseek-result",
+    "type": "debug",
+    "z": "deepseek-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]

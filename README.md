@@ -12,6 +12,8 @@ The independently installed chat nodes cover [OpenAI Chat](openai-chat), [Claude
 
 Other standalone nodes cover [Localization](localization) for Markdown and JSON translation and [Producer](producer) for music generation, task lookup, and audio assets.
 
+Independent chat nodes also cover [Kimi](kimi), [DeepSeek](deepseek), and [Ace Chat conversations](aichat).
+
 ## Install
 
 In **Manage palette → Install**, search for `@acedatacloud/node-red-acemusic`. For manual installation, run the following command in your Node-RED user directory and restart Node-RED:

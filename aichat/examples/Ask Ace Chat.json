@@ -1,0 +1,59 @@
+[
+  {
+    "id": "aichat-flow",
+    "type": "tab",
+    "label": "Ask Ace Chat"
+  },
+  {
+    "id": "aichat-account",
+    "type": "acedatacloud-aichat-account",
+    "name": "Ace Chat"
+  },
+  {
+    "id": "aichat-input",
+    "type": "inject",
+    "z": "aichat-flow",
+    "name": "Example prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": false,
+    "payload": "{\"model\": \"gpt-4.1-mini\", \"question\": \"Explain a rainbow in one sentence.\"}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "aichat-run"
+      ]
+    ]
+  },
+  {
+    "id": "aichat-run",
+    "type": "acedatacloud-aichat-conversation",
+    "z": "aichat-flow",
+    "account": "aichat-account",
+    "x": 365,
+    "y": 100,
+    "wires": [
+      [
+        "aichat-result"
+      ]
+    ]
+  },
+  {
+    "id": "aichat-result",
+    "type": "debug",
+    "z": "aichat-flow",
+    "name": "Provider response",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 585,
+    "y": 100,
+    "wires": []
+  }
+]

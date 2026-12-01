@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-aichat-conversation', {
+    category: 'network',
+    color: '#d2ede6',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-aichat-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['conversation response'],
+    icon: 'aichat.png',
+    paletteLabel: 'Ace Chat',
+    label: function() { return this.name || 'Ace Chat'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-aichat-conversation">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Starting or continuing a conversation sends one request and may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-aichat-conversation">
+    <p>Start, continue, and retrieve an Ace Chat conversation in a Node-RED flow.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Start with <code>model</code> and <code>question</code>. Include the original <code>id</code> to continue the same conversation. Use <code>action: retrieve</code> and the original <code>id</code> to read saved messages. See the <a href="https://docs.acedata.cloud/openapi/aichat.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>A chat reply contains the original <code>id</code> and <code>answer</code>. Retrieval returns saved <code>messages</code> with the original ID. The ID is also set in <code>msg.aceConversationId</code>.</dd>
+    </dl>
+    <p>A Catch node receives validation errors, HTTP errors, and unfinished turns. An unfinished turn can still carry <code>msg.aceConversationId</code> for a later lookup.</p>
+</script>

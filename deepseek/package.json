@@ -1,0 +1,42 @@
+{
+  "name": "@acedatacloud/node-red-deepseek",
+  "version": "1.0.0",
+  "description": "Call Ace Data Cloud DeepSeek Chat Completions from a Node-RED flow.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/deepseek#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "deepseek"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "deepseek",
+    "chat",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-deepseek-account": "nodes/deepseek-account.js",
+      "acedatacloud-deepseek-completions": "nodes/deepseek-completions.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
