@@ -28,7 +28,7 @@ jobs:
           package="@acedatacloud/node-red-$PRODUCT@1.0.0"
           metadata="$RUNNER_TEMP/public-npm/$PRODUCT.json"
           for attempt in {1..24}; do
-            if npm view "$package" --fetch-retries=0 --json --registry=https://registry.npmjs.org > "$metadata" &&
+            if npm view "$package" --prefer-online --fetch-retries=0 --json --registry=https://registry.npmjs.org > "$metadata" &&
                jq -e '.version == "1.0.0" and .gitHead == "7d8dd682fde2e4bec31cfbe4ddfc9b1754cdb630"' "$metadata" >/dev/null; then
               break
             fi
@@ -36,7 +36,7 @@ jobs:
             sleep 10
           done
           asset="acedatacloud-node-red-$PRODUCT-1.0.0.tgz"
-          npm pack "$package" --registry=https://registry.npmjs.org --pack-destination "$RUNNER_TEMP/public-npm" --json
+          npm pack "$package" --prefer-online --registry=https://registry.npmjs.org --pack-destination "$RUNNER_TEMP/public-npm" --json
           npm pack "./$PRODUCT" --pack-destination "$RUNNER_TEMP/public-npm/source" --json
           cmp "$RUNNER_TEMP/public-npm/$asset" "$RUNNER_TEMP/public-npm/source/$asset"
           test "$(sha1sum "$RUNNER_TEMP/public-npm/$asset" | cut -d' ' -f1)" = "$(jq -r '.dist.shasum' "$metadata")"
