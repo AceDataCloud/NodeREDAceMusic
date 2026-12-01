@@ -17,7 +17,7 @@ npm install @acedatacloud/node-red-midjourney
 ## Generate and retrieve an image
 
 1. Import **Generate and check a Midjourney image** from **Import → Examples → @acedatacloud/node-red-midjourney**.
-2. Open **Midjourney generate** and select an existing application with Midjourney access. Enter the raw token from [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=node-red&utm_medium=referral&utm_campaign=evergreen). If the key uses Allowed APIs, include `/midjourney/imagine` and `/midjourney/tasks`. Add `/midjourney/edits` or `/midjourney/videos` to use those operations.
+2. Open **Midjourney generate** and open its **Account** configuration. Copy the raw token of an application with Midjourney access from [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=node-red&utm_medium=referral&utm_campaign=evergreen) and paste it into **Token**. If the key uses Allowed APIs, include `/midjourney/imagine` and `/midjourney/tasks`. Add `/midjourney/edits` or `/midjourney/videos` to use those operations.
 3. Deploy the flow and click **Image idea** once. Generation can use Credits. Save the original task ID from the Debug sidebar. The example waits 60 seconds and checks the same task once.
 4. Read the result in **Finished image**. To check a pending task again, put the original ID in **Existing task ID**, deploy, and click that Inject node. After an uncertain submission, check application history before retrying.
 
