@@ -1,0 +1,6 @@
+[
+  {"id":"36a66413e40c710c","type":"tab","label":"Face Transform liveness","disabled":false,"info":"Set an authorized image URL and an application with existing Face Transform access. The example runs only when manually triggered."},
+  {"id":"f82f9a6372e13e8a","type":"acedatacloud-face-transform-account","name":"Existing Face Transform application"},
+  {"id":"1057a3a96ececb22","type":"inject","z":"36a66413e40c710c","name":"Set an authorized image URL","props":[{"p":"payload"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"{\"image_url\":\"\",\"face_model_version\":\"3.0\"}","payloadType":"json","x":200,"y":100,"wires":[["35bbf2f198d000bd"]]},
+  {"id":"35bbf2f198d000bd","type":"acedatacloud-face-transform","z":"36a66413e40c710c","name":"Detect liveness","operation":"detect-live","account":"f82f9a6372e13e8a","x":460,"y":100,"wires":[[],[]]}
+]

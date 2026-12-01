@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['v*', 'media-v*', 'suno-v*', 'happyhorse-v*', 'kling-v*', 'hailuo-v*', 'midjourney-v*']
+    tags: ['v*', 'media-v*', 'suno-v*', 'happyhorse-v*', 'kling-v*', 'hailuo-v*', 'midjourney-v*', 'face-transform-v*']
 permissions:
   contents: read
 jobs:
@@ -25,6 +25,7 @@ jobs:
       - run: npm pack ./kling --dry-run
       - run: npm pack ./hailuo --dry-run
       - run: npm pack ./midjourney --dry-run
+      - run: npm pack ./face-transform --dry-run
       - run: npm pack ./flux --dry-run
       - run: npm pack ./qwen-image --dry-run
       - run: npm pack ./fish-audio --dry-run
@@ -101,4 +102,12 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           test "midjourney-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+          npm publish --access public
+      - name: Publish tagged Face Transform package
+        if: startsWith(github.ref, 'refs/tags/face-transform-v')
+        working-directory: face-transform
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          test "face-transform-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
           npm publish --access public

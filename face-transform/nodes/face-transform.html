@@ -1,0 +1,49 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-face-transform', {
+    category: 'network',
+    color: '#e5e5fc',
+    defaults: {
+        name: { value: '' },
+        operation: { value: 'analyze', required: true },
+        account: { value: '', type: 'acedatacloud-face-transform-account', required: true }
+    },
+    inputs: 1,
+    outputs: 2,
+    outputLabels: ['completed result', 'accepted asynchronous swap'],
+    icon: 'face-transform.svg',
+    paletteLabel: 'Face Transform',
+    label: function() { return this.name || 'Face Transform'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-face-transform">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-row">
+        <label for="node-input-operation">Operation</label>
+        <select id="node-input-operation">
+            <option value="analyze">Analyze face keypoints</option>
+            <option value="beautify">Beautify</option>
+            <option value="change-age">Change age</option>
+            <option value="change-gender">Change gender appearance</option>
+            <option value="detect-live">Detect liveness</option>
+            <option value="swap">Swap face</option>
+            <option value="cartoon">Cartoon style</option>
+        </select>
+    </div>
+    <div class="form-tips">Use an application with existing Face Transform access. One input sends one request which may use Credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-face-transform">
+    <p>Send an authorized image URL to a Face Transform operation. The Face Transform service is private and requires existing application access.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Use <code>image_url</code> for Analyze, Beautify, Change age, Change gender appearance, Detect liveness, and Cartoon. Supply <code>age_infos</code> for Change age and <code>gender_infos</code> for Change gender appearance.</dd>
+        <dd>Swap requires <code>source_image_url</code> and <code>target_image_url</code>. Use <code>async: false</code> for a synchronous response. For asynchronous delivery configure an authorized HTTPS <code>callback_url</code>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The first output returns a completed operation. The second returns an accepted asynchronous swap and its original <code>task_id</code>. The <code>faceStatus</code> property is <code>completed</code> or <code>pending</code>.</dd>
+    </dl>
+    <p>Use a Catch node for validation, access and network failures. Check application history before resubmitting an uncertain request. Keep face landmarks and result links in authorized flows.</p>
+</script>

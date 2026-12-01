@@ -1,0 +1,24 @@
+{
+  "name": "@acedatacloud/node-red-face-transform",
+  "version": "1.0.0",
+  "description": "Analyze and transform faces in Node-RED with an Ace Data Cloud key that already has Face Transform access.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/face-transform#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "face-transform"
+  },
+  "bugs": { "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues" },
+  "keywords": ["node-red", "face-transform", "image", "acedatacloud"],
+  "files": ["nodes", "lib", "examples", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-face-transform-account": "nodes/face-transform-account.js",
+      "acedatacloud-face-transform": "nodes/face-transform.js"
+    }
+  }
+}
