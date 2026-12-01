@@ -1,0 +1,44 @@
+{
+  "name": "@acedatacloud/node-red-digitalhuman",
+  "version": "1.0.0",
+  "description": "Create talking videos from authorized media and retrieve the original task in Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/digitalhuman#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "digitalhuman"
+  },
+  "bugs": {
+    "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues"
+  },
+  "keywords": [
+    "node-red",
+    "digitalhuman",
+    "video",
+    "acedatacloud"
+  ],
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-digitalhuman-account": "nodes/digitalhuman-account.js",
+      "acedatacloud-digitalhuman-generate": "nodes/digitalhuman-generate.js",
+      "acedatacloud-digitalhuman-task": "nodes/digitalhuman-task.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}

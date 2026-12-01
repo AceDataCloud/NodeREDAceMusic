@@ -1,0 +1,31 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-webextrator-generate', {
+    category: 'network',
+    color: '#e5d9fa',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-webextrator-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ["original task ID"],
+    icon: 'webextrator.png',
+    paletteLabel: 'WebExtrator generate',
+    label: function() { return this.name || 'WebExtrator generate'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-webextrator-generate">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-webextrator-generate">
+    <p>Submit one WebExtrator request. The request may use Credits.</p>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Set <code>url</code> to a public HTTPS page and optionally set <code>operation</code> to extract or render. See the <a href="https://docs.acedata.cloud/openapi/webextrator.json">public API contract</a>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <p>The original task ID as a string. Save it before any further lookup, and check application history before repeating an uncertain submission.</p>
+    <p>Connect a Catch node for request errors or failed tasks. Each input sends one request.</p>
+</script>

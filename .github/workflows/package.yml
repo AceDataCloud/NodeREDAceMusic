@@ -43,6 +43,9 @@ jobs:
       - run: npm pack ./mimo --dry-run
       - run: npm pack ./dreamina --dry-run
       - run: npm pack ./maestro --dry-run
+      - run: npm pack ./webextrator --dry-run
+      - run: npm pack ./tripo --dry-run
+      - run: npm pack ./digitalhuman --dry-run
       - name: Publish tagged package
         if: startsWith(github.ref, 'refs/tags/v')
         env:
