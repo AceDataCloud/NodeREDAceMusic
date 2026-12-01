@@ -1,6 +1,6 @@
 # Ace Chat conversations for Node-RED
 
-<img src="https://cdn.acedata.cloud/7dljuv.png" alt="" width="64" height="64">
+<img src="https://raw.githubusercontent.com/AceDataCloud/NodeREDAceMusic/main/aichat/nodes/icons/aichat.png" alt="" width="64" height="64">
 
 Start a text conversation, continue it with the original ID, or retrieve its saved messages. Ace Chat stores conversation history for the same account.
 
