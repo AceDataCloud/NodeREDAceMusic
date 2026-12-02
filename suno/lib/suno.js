@@ -48,8 +48,15 @@ function taskResult(record, id) {
   }
   const items = Array.isArray(response?.data) ? response.data : [];
   const tracks = items.map(track).filter(Boolean);
-  const allTracksComplete = items.length > 0 && items.every(item => terminalSuccess.has(item?.state));
-  const completed = response?.success === true && (terminalSuccess.has(state) || (!state && allTracksComplete));
+  const itemStates = items.map(item => item?.state || item?.status).filter(Boolean);
+  const allItemsComplete = items.length > 0 && itemStates.length === items.length &&
+    itemStates.every(itemState => terminalSuccess.has(itemState));
+  // The documented task envelope can omit state and item states. A finished_at
+  // timestamp then identifies a finished request, unless an item says otherwise.
+  const finishedWithoutPendingItems = Number.isFinite(record.finished_at) &&
+    itemStates.every(itemState => terminalSuccess.has(itemState));
+  const completed = response?.success === true && (terminalSuccess.has(state) ||
+    (!state && (allItemsComplete || finishedWithoutPendingItems)));
   return { id, state: completed ? 'complete' : (state || 'pending'), tracks, completed };
 }
 
