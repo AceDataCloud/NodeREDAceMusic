@@ -1,0 +1,97 @@
+[
+  {
+    "id": "c10000000000001",
+    "type": "tab",
+    "label": "Get lyric timing",
+    "disabled": false,
+    "info": "Configure a Suno account and enter an existing audio ID before clicking Inject. A timing request may use credits."
+  },
+  {
+    "id": "c10000000000002",
+    "type": "acedatacloud-suno-account",
+    "name": "Suno"
+  },
+  {
+    "id": "c10000000000003",
+    "z": "c10000000000001",
+    "type": "inject",
+    "name": "Enter input before requesting",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "str",
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "c10000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "c10000000000004",
+    "z": "c10000000000001",
+    "type": "acedatacloud-suno-timing",
+    "name": "",
+    "account": "c10000000000002",
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "c10000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "c10000000000005",
+    "z": "c10000000000001",
+    "type": "debug",
+    "name": "Suno response",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 680,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "c10000000000006",
+    "z": "c10000000000001",
+    "type": "catch",
+    "name": "Suno error",
+    "scope": [
+      "c10000000000004"
+    ],
+    "uncaught": false,
+    "x": 430,
+    "y": 160,
+    "wires": [
+      [
+        "c10000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "c10000000000007",
+    "z": "c10000000000001",
+    "type": "debug",
+    "name": "Request error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 680,
+    "y": 160,
+    "wires": []
+  }
+]

@@ -1,7 +1,7 @@
 {
   "name": "@acedatacloud/node-red-suno",
-  "version": "1.2.0",
-  "description": "Generate Suno lyrics and audio, export WAV or MIDI, and check tasks in Node-RED.",
+  "version": "1.3.0",
+  "description": "Generate Suno audio and lyrics, upload references, retrieve timing, export and check tasks in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",
   "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/suno#readme",
@@ -21,6 +21,8 @@
       "acedatacloud-suno-generate": "nodes/suno-generate.js",
       "acedatacloud-suno-lyrics": "nodes/suno-lyrics.js",
       "acedatacloud-suno-export": "nodes/suno-export.js",
+      "acedatacloud-suno-timing": "nodes/suno-timing.js",
+      "acedatacloud-suno-upload": "nodes/suno-upload.js",
       "acedatacloud-suno-task": "nodes/suno-task.js"
     }
   },

@@ -2,7 +2,7 @@
 
 ![Suno](https://raw.githubusercontent.com/AceDataCloud/NodeREDAceMusic/main/suno/nodes/icons/suno.png)
 
-Generate lyrics, submit Suno audio jobs, export WAV or MIDI data, and retrieve results with separate nodes. Install this package on its own or alongside the Ace media collection.
+Generate lyrics, submit Suno audio jobs, upload references, retrieve timing, export WAV or MIDI data, and retrieve results with separate nodes. Install this package on its own or alongside the Ace media collection.
 
 ## Install
 
@@ -47,7 +47,15 @@ Import **Examples → @acedatacloud/node-red-suno → Export WAV**, or add **Sun
 {"format":"wav","audio_id":"your-audio-id"}
 ```
 
-Use `midi` for MIDI note data; the result is not necessarily a downloadable MIDI file. The [MIDI integration guide](https://platform.acedata.cloud/documents/d0557c7c-b518-4c42-b482-cc84d62b208b) describes which audio ID to use. An optional `callback_url` may be included. The node makes one asynchronous request and outputs the accepted task ID as a string, so it can connect directly to **Suno task**. Export requests can use credits. They are never automatically retried; after a timeout, check application history before submitting again.
+Use `midi` for MIDI note data; the API is in Beta and the result is not necessarily a downloadable MIDI file. The [MIDI integration guide](https://platform.acedata.cloud/documents/d0557c7c-b518-4c42-b482-cc84d62b208b) describes which audio ID to use. An optional `callback_url` may be included. The node makes one asynchronous request and outputs the accepted task ID as a string, so it can connect directly to **Suno task**. Export requests can use credits. They are never automatically retried; after a timeout, check application history before submitting again.
+
+## Retrieve lyric timing
+
+Import **Examples → @acedatacloud/node-red-suno → Get lyric timing**, or add **Suno timing**, select your account, and send an existing audio ID as a string or `{"audio_id":"your-audio-id"}`. The complete response is in `msg.payload`; word-level timings are in `msg.payload.data.aligned_words` when provided. Each request can use credits.
+
+## Upload a reference audio
+
+Import **Examples → @acedatacloud/node-red-suno → Upload reference audio**, or add **Suno upload**, select your account, and send a publicly accessible audio URL or an object such as `{"audio_url":"https://example.com/audio.mp3","mode":"standard"}`. Use audio you have the right to upload. Optional fields are `mode` (`standard` or `enhanced`), `name`, `persona_id`, and `callback_url`. A completed upload returns its ID in `msg.payload.data.audio_id`, which can be used in a later `upload_extend` or `upload_cover` request. When a callback is supplied, the API may instead return an accepted `msg.payload.task_id`; check that original task with **Suno task** and use `msg.sunoResponse.data.audio_id` after completion. Upload requests can use credits and are never retried automatically.
 
 ## Look up an existing task
 

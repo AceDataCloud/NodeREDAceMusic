@@ -6,7 +6,7 @@ const { once } = require('node:events');
 const path = require('node:path');
 const helper = require('node-red-node-test-helper');
 const packageDirectory = process.env.NODE_RED_SUNO_TEST_PACKAGE;
-const nodes = ['suno-account', 'suno-generate', 'suno-lyrics', 'suno-export', 'suno-task'].map(name => require(packageDirectory
+const nodes = ['suno-account', 'suno-generate', 'suno-lyrics', 'suno-export', 'suno-timing', 'suno-upload', 'suno-task'].map(name => require(packageDirectory
   ? require.resolve('@acedatacloud/node-red-suno/nodes/' + name, { paths: [path.resolve(packageDirectory)] })
   : '../suno/nodes/' + name));
 
@@ -30,10 +30,14 @@ function load(token = 'fixture-token') {
     { id: 'lyric-result', type: 'helper', z: 'tab' },
     { id: 'export', type: 'acedatacloud-suno-export', z: 'tab', x: 100, y: 120, account: 'account', wires: [['exported']] },
     { id: 'exported', type: 'helper', z: 'tab' },
+    { id: 'timing', type: 'acedatacloud-suno-timing', z: 'tab', x: 100, y: 120, account: 'account', wires: [['timing-result']] },
+    { id: 'timing-result', type: 'helper', z: 'tab' },
+    { id: 'upload', type: 'acedatacloud-suno-upload', z: 'tab', x: 100, y: 120, account: 'account', wires: [['upload-result']] },
+    { id: 'upload-result', type: 'helper', z: 'tab' },
     { id: 'task', type: 'acedatacloud-suno-task', z: 'tab', x: 100, y: 140, account: 'account', wires: [['tracks'], ['progress']] },
     { id: 'tracks', type: 'helper', z: 'tab' },
     { id: 'progress', type: 'helper', z: 'tab' },
-    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'lyrics', 'export', 'task'], wires: [['errors']] },
+    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'lyrics', 'export', 'timing', 'upload', 'task'], wires: [['errors']] },
     { id: 'errors', type: 'helper', z: 'tab' }
   ], { account: { token } });
 }
@@ -163,6 +167,104 @@ test('reports an uncertain export without retrying', async t => {
   assert.match(output.error.message, /application history before retrying/);
   assert.equal(fetch.mock.callCount(), 1);
   assert.ok(!JSON.stringify(output).includes('private transport detail'));
+});
+
+for (const payload of [' song-1 ', { audio_id: ' song-1 ' }]) {
+  test('returns the original timing response for an audio ID', async t => {
+    await load();
+    const result = { success: true, task_id: id, data: { aligned_words: [{ word: 'hello', start_s: 1.2, end_s: 1.5 }] } };
+    const requests = [];
+    t.mock.method(globalThis, 'fetch', async (url, options) => { requests.push({ url, options }); return Response.json(result); });
+    const output = await observe('timing', 'timing-result', { topic: 'song', payload });
+    assert.equal(output.topic, 'song');
+    assert.equal(output.aceService, 'suno');
+    assert.deepEqual(output.payload, result);
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].url, 'https://api.acedata.cloud/suno/timing');
+    assert.deepEqual(JSON.parse(requests[0].options.body), { audio_id: 'song-1' });
+    assert.equal(requests[0].options.redirect, 'error');
+    assert.ok(!JSON.stringify(output).includes('fixture-token'));
+  });
+}
+
+test('rejects a missing timing ID without a request', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch');
+  const output = await observe('timing', 'errors', { payload: {} });
+  assert.match(output.error.message, /audio ID/);
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('does not retry or expose response content when timing fails', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('private timing', { status: 429 }));
+  const output = await observe('timing', 'errors', { payload: 'song-1' });
+  assert.match(output.error.message, /HTTP 429/);
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.ok(!JSON.stringify(output).includes('private timing'));
+});
+
+test('uploads an audio URL and preserves the returned audio ID and response', async t => {
+  await load();
+  const result = { success: true, task_id: id, data: { audio_id: 'uploaded-1', duration: 14.5 } };
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => { requests.push({ url, options }); return Response.json(result); });
+  const output = await observe('upload', 'upload-result', { topic: 'reference', payload: ' https://example.test/song.mp3?signature=fixture ' });
+  assert.equal(output.topic, 'reference');
+  assert.equal(output.aceService, 'suno');
+  assert.deepEqual(output.payload, result);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, 'https://api.acedata.cloud/suno/upload');
+  assert.deepEqual(JSON.parse(requests[0].options.body), { audio_url: 'https://example.test/song.mp3?signature=fixture' });
+  assert.equal(requests[0].options.redirect, 'error');
+  assert.ok(!JSON.stringify(output).includes('fixture-token'));
+});
+
+test('passes documented upload options and returns the accepted callback task', async t => {
+  await load();
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => { requests.push({ url, options }); return Response.json({ task_id: id }); });
+  const payload = { audio_url: 'https://example.test/song.mp3', mode: 'enhanced', name: ' Reference ', persona_id: ' persona-1 ', callback_url: 'https://example.test/callback' };
+  const output = await observe('upload', 'upload-result', { payload });
+  assert.deepEqual(output.payload, { task_id: id });
+  assert.deepEqual(JSON.parse(requests[0].options.body), { ...payload, name: 'Reference', persona_id: 'persona-1' });
+  assert.equal(requests.length, 1);
+});
+
+for (const payload of ['', {}, { audio_url: 'file:///tmp/song.mp3' }, { audio_url: 'https://user:pass@example.test/song.mp3' },
+  { audio_url: 'https://example.test/song.mp3', mode: 'unsupported' },
+  { audio_url: 'https://example.test/song.mp3', name: '' },
+  { audio_url: 'https://example.test/song.mp3', callback_url: 'not-a-url' }]) {
+  test('rejects invalid upload input before sending a request: ' + JSON.stringify(payload), async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch');
+    const output = await observe('upload', 'errors', { payload });
+    assert.match(output.error.message, /URL|mode|name|request object/i);
+    assert.equal(fetch.mock.callCount(), 0);
+  });
+}
+
+for (const [label, result] of [
+  ['failed upload', { success: false, task_id: id }],
+  ['missing audio ID', { success: true, task_id: id, data: {} }],
+  ['unrequested async response', { task_id: id }]
+]) {
+  test('reports ' + label + ' without retrying', async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(result));
+    const output = await observe('upload', 'errors', { payload: 'https://example.test/song.mp3' });
+    assert.match(output.error.message, /audio ID or accepted task/);
+    assert.equal(fetch.mock.callCount(), 1);
+  });
+}
+
+test('reports uncertain upload without exposing private transport details or retrying', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('private upload detail'); });
+  const output = await observe('upload', 'errors', { payload: 'https://example.test/song.mp3' });
+  assert.match(output.error.message, /application history before retrying/);
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.ok(!JSON.stringify(output).includes('private upload detail'));
 });
 
 test('submits one asynchronous request then looks up the accepted Suno task', async t => {
