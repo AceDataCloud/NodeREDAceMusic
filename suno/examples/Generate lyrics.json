@@ -1,0 +1,97 @@
+[
+  {
+    "id": "a1c0de0000000001",
+    "type": "tab",
+    "label": "Generate Suno lyrics",
+    "disabled": false,
+    "info": "Configure a Suno account before running. Each click can use credits."
+  },
+  {
+    "id": "a1c0de0000000002",
+    "type": "acedatacloud-suno-account",
+    "name": "Suno"
+  },
+  {
+    "id": "a1c0de0000000003",
+    "z": "a1c0de0000000001",
+    "type": "inject",
+    "name": "Generate lyric candidates",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "A song about winter",
+    "payloadType": "str",
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "a1c0de0000000004"
+      ]
+    ]
+  },
+  {
+    "id": "a1c0de0000000004",
+    "z": "a1c0de0000000001",
+    "type": "acedatacloud-suno-lyrics",
+    "name": "Suno lyrics",
+    "account": "a1c0de0000000002",
+    "x": 420,
+    "y": 100,
+    "wires": [
+      [
+        "a1c0de0000000005"
+      ]
+    ]
+  },
+  {
+    "id": "a1c0de0000000005",
+    "z": "a1c0de0000000001",
+    "type": "debug",
+    "name": "Lyric candidates",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 650,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "a1c0de0000000006",
+    "z": "a1c0de0000000001",
+    "type": "catch",
+    "name": "Suno lyrics error",
+    "scope": [
+      "a1c0de0000000004"
+    ],
+    "uncaught": false,
+    "x": 420,
+    "y": 160,
+    "wires": [
+      [
+        "a1c0de0000000007"
+      ]
+    ]
+  },
+  {
+    "id": "a1c0de0000000007",
+    "z": "a1c0de0000000001",
+    "type": "debug",
+    "name": "Lyric error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 650,
+    "y": 160,
+    "wires": []
+  }
+]

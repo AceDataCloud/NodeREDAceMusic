@@ -6,7 +6,7 @@ const { once } = require('node:events');
 const path = require('node:path');
 const helper = require('node-red-node-test-helper');
 const packageDirectory = process.env.NODE_RED_SUNO_TEST_PACKAGE;
-const nodes = ['suno-account', 'suno-generate', 'suno-task'].map(name => require(packageDirectory
+const nodes = ['suno-account', 'suno-generate', 'suno-lyrics', 'suno-task'].map(name => require(packageDirectory
   ? require.resolve('@acedatacloud/node-red-suno/nodes/' + name, { paths: [path.resolve(packageDirectory)] })
   : '../suno/nodes/' + name));
 
@@ -26,10 +26,12 @@ function load(token = 'fixture-token') {
     { id: 'account', type: 'acedatacloud-suno-account', name: 'Suno' },
     { id: 'generate', type: 'acedatacloud-suno-generate', z: 'tab', x: 100, y: 80, account: 'account', wires: [['accepted']] },
     { id: 'accepted', type: 'helper', z: 'tab' },
+    { id: 'lyrics', type: 'acedatacloud-suno-lyrics', z: 'tab', x: 100, y: 120, account: 'account', wires: [['lyric-result']] },
+    { id: 'lyric-result', type: 'helper', z: 'tab' },
     { id: 'task', type: 'acedatacloud-suno-task', z: 'tab', x: 100, y: 140, account: 'account', wires: [['tracks'], ['progress']] },
     { id: 'tracks', type: 'helper', z: 'tab' },
     { id: 'progress', type: 'helper', z: 'tab' },
-    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'task'], wires: [['errors']] },
+    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'lyrics', 'task'], wires: [['errors']] },
     { id: 'errors', type: 'helper', z: 'tab' }
   ], { account: { token } });
 }
@@ -39,6 +41,66 @@ async function observe(from, to, msg) {
   helper.getNode(from).receive(msg);
   return (await received)[0];
 }
+
+test('generates lyric candidates from a string without losing the response or message context', async t => {
+  await load();
+  const result = { success: true, task_id: id, data: [{ text: 'Synthetic chorus', title: 'Fixture', status: 'complete' }] };
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    requests.push({ url, options });
+    return Response.json(result);
+  });
+  const output = await observe('lyrics', 'lyric-result', { topic: 'song', payload: '  A winter song  ' });
+  assert.equal(output.topic, 'song');
+  assert.deepEqual(output.payload, result);
+  assert.equal(output.aceService, 'suno');
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, 'https://api.acedata.cloud/suno/lyrics');
+  assert.deepEqual(JSON.parse(requests[0].options.body), { prompt: 'A winter song', model: 'default' });
+  assert.equal(requests[0].options.headers.Authorization, 'Bearer fixture-token');
+  assert.equal(requests[0].options.redirect, 'error');
+  assert.ok(!JSON.stringify(output).includes('fixture-token'));
+});
+
+test('accepts the documented remi-v1 model in an object payload', async t => {
+  await load();
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    requests.push({ url, options });
+    return Response.json({ success: true, task_id: id, data: [{ text: 'Synthetic lyric' }] });
+  });
+  await observe('lyrics', 'lyric-result', { payload: { prompt: 'A chorus', model: 'remi-v1' } });
+  assert.deepEqual(JSON.parse(requests[0].options.body), { prompt: 'A chorus', model: 'remi-v1' });
+});
+
+for (const payload of ['', {}, { prompt: 'Hello', model: 'unsupported' }, 12]) {
+  test('rejects invalid lyric input before sending a request: ' + JSON.stringify(payload), async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch');
+    const output = await observe('lyrics', 'errors', { payload });
+    assert.match(output.error.message, /prompt|model|request object/i);
+    assert.equal(fetch.mock.callCount(), 0);
+  });
+}
+
+test('does not retry or expose response content when lyric generation fails', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('private diagnostic', { status: 429 }));
+  const output = await observe('lyrics', 'errors', { payload: 'A chorus' });
+  assert.match(output.error.message, /HTTP 429/);
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.ok(!JSON.stringify(output).includes('private diagnostic'));
+  assert.ok(!JSON.stringify(output).includes('fixture-token'));
+});
+
+test('reports an empty lyric response as incomplete without resubmitting', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true, task_id: id, data: [] }));
+  const output = await observe('lyrics', 'errors', { payload: 'A chorus' });
+  assert.match(output.error.message, /did not return lyric candidates/);
+  assert.match(output.error.message, /suno-task-fixture/);
+  assert.equal(fetch.mock.callCount(), 1);
+});
 
 test('submits one asynchronous request then looks up the accepted Suno task', async t => {
   await load();

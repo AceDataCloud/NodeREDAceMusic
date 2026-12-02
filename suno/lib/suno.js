@@ -17,11 +17,11 @@ function inputHandler(RED, node, config, handle) {
   });
 }
 
-async function post(path, body, token) {
+async function post(path, body, token, timeoutMs = 30000) {
   const response = await fetch('https://api.acedata.cloud/suno/' + path, {
     method: 'POST',
     redirect: 'error',
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(timeoutMs),
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
