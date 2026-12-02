@@ -1,0 +1,25 @@
+{
+  "name": "@acedatacloud/node-red-identity",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pre-release Identity Authentication nodes for Node-RED.",
+  "license": "MIT",
+  "author": "Ace Data Cloud",
+  "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/identity#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AceDataCloud/NodeREDAceMusic.git",
+    "directory": "identity"
+  },
+  "bugs": { "url": "https://github.com/AceDataCloud/NodeREDAceMusic/issues" },
+  "keywords": ["node-red", "identity", "verification", "acedatacloud"],
+  "files": ["nodes", "lib", "examples", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "node-red": {
+    "version": ">=4.0.0",
+    "nodes": {
+      "acedatacloud-identity-account": "nodes/identity-account.js",
+      "acedatacloud-identity": "nodes/identity.js"
+    }
+  }
+}

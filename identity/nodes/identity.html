@@ -1,0 +1,40 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-identity', {
+    category: 'network',
+    color: '#e5e5fc',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-identity-account', required: true },
+        operation: { value: 'phone/check-1e', required: true },
+        includeDetails: { value: false }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'identity.svg',
+    paletteLabel: 'Identity Authentication',
+    label: function() { return this.name || 'Identity Authentication'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-identity">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-row"><label for="node-input-operation">Operation</label><select id="node-input-operation">
+        <option value="bankcard/check-1e">Bank card information</option>
+        <option value="bankcard/check-2e">Bank card two-factor verification</option>
+        <option value="bankcard/check-3e">Bank card three-factor verification</option>
+        <option value="bankcard/check-4e">Bank card four-factor verification</option>
+        <option value="idcard/check-1e">ID card portrait verification</option>
+        <option value="idcard/check-2e">ID card validity verification</option>
+        <option value="idcard/ocr">ID card recognition and verification</option>
+        <option value="phone/check-1e">Phone status</option>
+        <option value="phone/check-2e">Phone two-factor verification</option>
+        <option value="phone/check-3e">Phone three-factor verification</option>
+    </select></div>
+    <div class="form-row"><label for="node-input-includeDetails" style="width:auto">Include personal details returned by ID card operations</label><input id="node-input-includeDetails" type="checkbox" style="width:auto"></div>
+    <div class="form-tips">Identity operations are Alpha and may use Credits. Inputs and some results contain personal data; configure only authorized flows.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-identity">
+    <p>Submit one Identity request from <code>msg.payload</code>. Use the exact field names in the <a href="https://docs.acedata.cloud/openapi/identity.json">Identity API reference</a>. Encrypted input and the ID card portrait <code>config</code> are not supported by this candidate.</p>
+    <p>The output is a new message with the business result. ID card personal details are omitted unless explicitly enabled. Errors use a new message without the input. Neither behavior controls other nodes, flow persistence, network storage, or server diagnostics.</p>
+    <p>Requests are not retried automatically. Use a Catch node for errors and check application history before resubmitting an uncertain request.</p>
+</script>
