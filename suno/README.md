@@ -2,7 +2,7 @@
 
 ![Suno](https://raw.githubusercontent.com/AceDataCloud/NodeREDAceMusic/main/suno/nodes/icons/suno.png)
 
-Submit Suno audio jobs and retrieve finished tracks with two nodes. Install this package on its own or alongside the Ace media collection.
+Generate lyrics, submit Suno audio jobs and retrieve finished tracks with separate nodes. Install this package on its own or alongside the Ace media collection.
 
 ## Install
 
@@ -28,6 +28,16 @@ npm install @acedatacloud/node-red-suno
 ```
 
 The [Suno request contract](https://docs.acedata.cloud/openapi/suno.json) lists the available model, action, and input fields. Choose the options for the job you want to submit.
+
+## Generate lyrics
+
+Import **Examples → @acedatacloud/node-red-suno → Generate lyrics**, or add **Suno lyrics** to a flow and select the same account configuration. Send a prompt string or an object such as:
+
+```json
+{"prompt":"A song about winter","model":"remi-v1"}
+```
+
+`model` may be `default` or `remi-v1`; an omitted model uses `default`. The node makes one synchronous request and returns the API response in `msg.payload`. Candidates are in `msg.payload.data`, including their lyric text and titles when provided. The request can use credits. A Catch node receives errors; after a timeout, check application history before retrying.
 
 ## Look up an existing task
 

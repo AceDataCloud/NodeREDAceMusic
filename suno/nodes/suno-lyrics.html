@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-suno-lyrics', {
+    category: 'network',
+    color: '#e8d8dd',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-suno-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['lyric candidates'],
+    icon: 'suno.png',
+    paletteLabel: 'Suno lyrics',
+    label: function() { return this.name || 'Suno lyrics'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-suno-lyrics">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one lyric request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-suno-lyrics">
+    <p>Generate lyric candidates from one prompt using the Suno Lyrics API.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string | object</span></dt>
+        <dd>A prompt string or <code>{"prompt":"A song about winter","model":"remi-v1"}</code>. The model is optional and defaults to <code>default</code>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The API response; lyric candidates are in <code>msg.payload.data</code> and the original task ID is in <code>msg.payload.task_id</code> when provided.</dd>
+    </dl>
+    <p>Requests can use credits. A Catch node receives validation and request errors. After a timeout, check application history before retrying.</p>
+</script>
