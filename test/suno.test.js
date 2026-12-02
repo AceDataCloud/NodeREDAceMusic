@@ -6,7 +6,7 @@ const { once } = require('node:events');
 const path = require('node:path');
 const helper = require('node-red-node-test-helper');
 const packageDirectory = process.env.NODE_RED_SUNO_TEST_PACKAGE;
-const nodes = ['suno-account', 'suno-generate', 'suno-lyrics', 'suno-task'].map(name => require(packageDirectory
+const nodes = ['suno-account', 'suno-generate', 'suno-lyrics', 'suno-export', 'suno-task'].map(name => require(packageDirectory
   ? require.resolve('@acedatacloud/node-red-suno/nodes/' + name, { paths: [path.resolve(packageDirectory)] })
   : '../suno/nodes/' + name));
 
@@ -28,10 +28,12 @@ function load(token = 'fixture-token') {
     { id: 'accepted', type: 'helper', z: 'tab' },
     { id: 'lyrics', type: 'acedatacloud-suno-lyrics', z: 'tab', x: 100, y: 120, account: 'account', wires: [['lyric-result']] },
     { id: 'lyric-result', type: 'helper', z: 'tab' },
+    { id: 'export', type: 'acedatacloud-suno-export', z: 'tab', x: 100, y: 120, account: 'account', wires: [['exported']] },
+    { id: 'exported', type: 'helper', z: 'tab' },
     { id: 'task', type: 'acedatacloud-suno-task', z: 'tab', x: 100, y: 140, account: 'account', wires: [['tracks'], ['progress']] },
     { id: 'tracks', type: 'helper', z: 'tab' },
     { id: 'progress', type: 'helper', z: 'tab' },
-    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'lyrics', 'task'], wires: [['errors']] },
+    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'lyrics', 'export', 'task'], wires: [['errors']] },
     { id: 'errors', type: 'helper', z: 'tab' }
   ], { account: { token } });
 }
@@ -102,6 +104,67 @@ test('reports an empty lyric response as incomplete without resubmitting', async
   assert.equal(fetch.mock.callCount(), 1);
 });
 
+for (const format of ['wav', 'midi']) {
+  test('submits one asynchronous ' + format + ' export and preserves its original task ID', async t => {
+    await load();
+    const requests = [];
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+      requests.push({ url, options });
+      return Response.json({ task_id: id });
+    });
+    const output = await observe('export', 'exported', { topic: 'song', payload: {
+      format, audio_id: ' song-1 ', callback_url: 'https://example.test/callback'
+    } });
+    assert.equal(output.topic, 'song');
+    assert.equal(output.payload, id);
+    assert.equal(output.aceService, 'suno');
+    assert.equal(output.sunoExport, format);
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].url, 'https://api.acedata.cloud/suno/' + format);
+    assert.deepEqual(JSON.parse(requests[0].options.body), {
+      audio_id: 'song-1', async: true, callback_url: 'https://example.test/callback'
+    });
+    assert.equal(requests[0].options.redirect, 'error');
+    assert.ok(!JSON.stringify(output).includes('fixture-token'));
+  });
+}
+
+for (const payload of [null, {}, { format: 'mp4', audio_id: 'a' }, { format: 'wav' },
+  { format: 'wav', audio_id: 'a', callback_url: '' }]) {
+  test('rejects invalid export input before sending a request: ' + JSON.stringify(payload), async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch');
+    const output = await observe('export', 'errors', { payload });
+    assert.match(output.error.message, /export|format|audio_id|callback/i);
+    assert.equal(fetch.mock.callCount(), 0);
+  });
+}
+
+for (const [label, response, expected] of [
+  ['rate limit', new Response('private diagnostic', { status: 429 }), /HTTP 429/],
+  ['missing task ID', Response.json({ success: true }), /did not return a task ID/],
+  ['rejected export', Response.json({ success: false, task_id: id }), /did not return a task ID/]
+]) {
+  test('does not retry or expose response content on ' + label, async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch', async () => response);
+    const output = await observe('export', 'errors', { payload: { format: 'wav', audio_id: 'song-1' } });
+    assert.match(output.error.message, expected);
+    assert.equal(fetch.mock.callCount(), 1);
+    assert.ok(!JSON.stringify(output).includes('private diagnostic'));
+    assert.ok(!JSON.stringify(output).includes('fixture-token'));
+  });
+}
+
+test('reports an uncertain export without retrying', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('private transport detail'); });
+  const output = await observe('export', 'errors', { payload: { format: 'midi', audio_id: 'song-1' } });
+  assert.match(output.error.message, /application history before retrying/);
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.ok(!JSON.stringify(output).includes('private transport detail'));
+});
+
 test('submits one asynchronous request then looks up the accepted Suno task', async t => {
   await load();
   const body = { action: 'generate', model: 'chirp-v6', prompt: 'A piano instrumental' };
@@ -118,6 +181,7 @@ test('submits one asynchronous request then looks up the accepted Suno task', as
   assert.deepEqual(output.payload, { id, state: 'complete', tracks: [
     { id: song.id, title: song.title, url: audio, state: 'succeeded', duration: song.duration }
   ] });
+  assert.deepEqual(output.sunoResponse, completed.response);
   assert.deepEqual(requests.map(({ url, options }) => [url, JSON.parse(options.body)]), [
     ['https://api.acedata.cloud/suno/audios', { ...body, async: true }],
     ['https://api.acedata.cloud/suno/tasks', { action: 'retrieve', id }]
@@ -128,6 +192,55 @@ test('submits one asynchronous request then looks up the accepted Suno task', as
     assert.equal(options.redirect, 'error');
   }
   assert.ok(!JSON.stringify(output).includes('fixture-token'));
+});
+
+for (const [kind, data] of [
+  ['WAV', [{ file_url: 'https://example.test/audio.wav' }]],
+  ['MIDI', [{ state: 'complete', instruments: [{ name: 'Piano', notes: [{ pitch: 60, start: 0, end: 1, velocity: 0.8 }] }] }]],
+  ['lyrics', [{ title: 'Fixture', text: 'Synthetic chorus', status: 'complete' }]],
+  ['MP4', { video_url: 'https://example.test/video.mp4' }]
+]) {
+  test('preserves the full ' + kind + ' response from a finished task', async t => {
+    await load();
+    const response = { success: true, task_id: id, data };
+    t.mock.method(globalThis, 'fetch', async () => Response.json({ id, finished_at: 1700000000, response }));
+    const output = await observe('task', 'progress', { topic: 'result', payload: id });
+    assert.equal(output.topic, 'result');
+    assert.deepEqual(output.payload, { id, state: 'complete', tracks: [] });
+    assert.deepEqual(output.sunoResponse, response);
+  });
+}
+
+test('routes a finished legacy audio task without item states to completed tracks', async t => {
+  await load();
+  const response = { success: true, task_id: id, data: [{ id: 'song-1', audio_url: audio }] };
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ id, finished_at: 1700000000, response }));
+  const output = await observe('task', 'tracks', { payload: id });
+  assert.equal(output.payload.state, 'complete');
+  assert.equal(output.payload.tracks[0].url, audio);
+  assert.deepEqual(output.sunoResponse, response);
+});
+
+test('does not promote a pending item or explicit pending state to complete', async t => {
+  await load();
+  const responses = [
+    { id, finished_at: 1700000000, response: { success: true, task_id: id, state: 'pending', data: [song] } },
+    { id, finished_at: 1700000000, response: { success: true, task_id: id, data: [song, { state: 'pending' }] } }
+  ];
+  t.mock.method(globalThis, 'fetch', async () => Response.json(responses.shift()));
+  for (let i = 0; i < 2; i++) {
+    const output = await observe('task', 'progress', { payload: id });
+    assert.equal(output.payload.state, 'pending');
+    assert.equal(output.payload.tracks[0].url, audio);
+  }
+});
+
+test('clears a stale endpoint response while a task has no response', async t => {
+  await load();
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ id }));
+  const output = await observe('task', 'progress', { payload: id, sunoResponse: { data: 'old' } });
+  assert.equal(output.payload.state, 'pending');
+  assert.equal(output.sunoResponse, null);
 });
 
 test('sends an available preview to progress while the task is pending', async t => {

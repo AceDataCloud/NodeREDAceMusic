@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-suno-export', {
+    category: 'network',
+    color: '#e8d8dd',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-suno-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['accepted task ID'],
+    icon: 'suno.png',
+    paletteLabel: 'Suno export',
+    label: function() { return this.name || 'Suno export'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-suno-export">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input submits one export request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-suno-export">
+    <p>Request a WAV file or MIDI note data for an existing Suno audio ID.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd><code>{"format":"wav","audio_id":"your-audio-id"}</code>. Use <code>midi</code> for MIDI data. An optional <code>callback_url</code> is passed to the API.</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string</span></dt><dd>The accepted task ID; connect it to <strong>Suno task</strong> to check the original request.</dd>
+        <dt>sunoExport <span class="property-type">string</span></dt><dd>The requested format.</dd>
+    </dl>
+    <p>The request is asynchronous, can use credits, and is never retried automatically. After a timeout, check application history before retrying. MIDI results contain note data, rather than necessarily a downloadable MIDI file; see the <a href="https://platform.acedata.cloud/documents/d0557c7c-b518-4c42-b482-cc84d62b208b">MIDI guide</a> for audio ID requirements.</p>
+</script>

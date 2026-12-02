@@ -8,7 +8,7 @@ RED.nodes.registerType('acedatacloud-suno-task', {
     },
     inputs: 1,
     outputs: 2,
-    outputLabels: ['completed tracks', 'progress or no audio'],
+    outputLabels: ['completed tracks', 'progress or other results'],
     icon: 'suno.png',
     paletteLabel: 'Suno task',
     label: function() { return this.name || 'Suno task'; }
@@ -19,13 +19,13 @@ RED.nodes.registerType('acedatacloud-suno-task', {
     <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
 </script>
 <script type="text/html" data-help-name="acedatacloud-suno-task">
-    <p>Look up an existing Suno audio task once. Connect the output of <strong>Suno generate</strong> or pass a saved task ID.</p>
+    <p>Look up an existing Suno task once. Connect an accepted task ID or pass a saved ID.</p>
     <h3>Inputs</h3>
     <dl class="message-properties"><dt>payload <span class="property-type">string</span></dt><dd>The original task ID.</dd></dl>
     <h3>Outputs</h3>
     <ol class="node-ports">
         <li>Completed tracks for a successful, terminal task.</li>
-        <li>Progress, previews, or a terminal response without playable audio.</li>
+        <li>Progress, previews, or a terminal result without playable audio, including WAV, MIDI and lyrics.</li>
     </ol>
-    <p>Both outputs carry <code>msg.payload.id</code>, <code>state</code>, and <code>tracks</code>. Inspect <code>state</code> before another lookup. A Catch node receives task failures, mismatched IDs, and request errors.</p>
+    <p>Both outputs carry <code>msg.payload.id</code>, <code>state</code>, and <code>tracks</code>. The original endpoint response is in <code>msg.sunoResponse</code>, or <code>null</code> while unavailable. For example, a completed WAV URL is in <code>msg.sunoResponse.data[0].file_url</code> and MIDI notes are in <code>msg.sunoResponse.data</code>. Inspect <code>state</code> before another lookup. A Catch node receives task failures, mismatched IDs, and request errors.</p>
 </script>
