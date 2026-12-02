@@ -22,6 +22,8 @@ Independent workflow packages also cover [WebExtrator](webextrator), [Tripo 3D](
 
 [Face Transform for Node-RED](face-transform) is a standalone integration for applications with existing Face Transform API access.
 
+[Identity for Node-RED](identity) is a private pre-release candidate. It is not published to npm or the Flow Library; see its release prerequisites before using it.
+
 ## Install
 
 In **Manage palette → Install**, search for `@acedatacloud/node-red-acemusic`. For manual installation, run the following command in your Node-RED user directory and restart Node-RED:

@@ -1,0 +1,15 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-identity-account', {
+    category: 'config',
+    defaults: { name: { value: '' } },
+    credentials: { token: { type: 'password', required: true } },
+    label: function() { return this.name || 'Identity Authentication'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-identity-account">
+    <div class="form-row"><label for="node-config-input-name">Name</label><input id="node-config-input-name" type="text"></div>
+    <div class="form-row"><label for="node-config-input-token">Token</label><input id="node-config-input-token" type="password" autocomplete="new-password"></div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-identity-account">
+    <p>Use an application key authorized for the chosen Identity operation. Node-RED stores the key as a password credential.</p>
+</script>

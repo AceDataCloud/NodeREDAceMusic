@@ -1,0 +1,5 @@
+[
+  { "id": "identity-candidate-example", "type": "tab", "label": "Identity phone status (candidate)", "disabled": true, "info": "Requires an authorized Identity key. Supply a phone number only after the release prerequisites are satisfied." },
+  { "id": "identity-input", "type": "inject", "z": "identity-candidate-example", "name": "Supply an authorized phone number", "props": [{ "p": "payload" }], "payload": "{\"mobile\":\"\"}", "payloadType": "json", "x": 180, "y": 100, "wires": [["identity-check"]] },
+  { "id": "identity-check", "type": "acedatacloud-identity", "z": "identity-candidate-example", "name": "", "account": "", "operation": "phone/check-1e", "includeDetails": false, "x": 450, "y": 100, "wires": [[]] }
+]
