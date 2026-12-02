@@ -1,0 +1,97 @@
+[
+  {
+    "id": "c20000000000001",
+    "type": "tab",
+    "label": "Upload reference audio",
+    "disabled": false,
+    "info": "Configure a Suno account and enter a publicly accessible, authorized audio URL before clicking Inject. An upload may use credits."
+  },
+  {
+    "id": "c20000000000002",
+    "type": "acedatacloud-suno-account",
+    "name": "Suno"
+  },
+  {
+    "id": "c20000000000003",
+    "z": "c20000000000001",
+    "type": "inject",
+    "name": "Enter input before requesting",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "str",
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "c20000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "c20000000000004",
+    "z": "c20000000000001",
+    "type": "acedatacloud-suno-upload",
+    "name": "",
+    "account": "c20000000000002",
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "c20000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "c20000000000005",
+    "z": "c20000000000001",
+    "type": "debug",
+    "name": "Suno response",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 680,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "c20000000000006",
+    "z": "c20000000000001",
+    "type": "catch",
+    "name": "Suno error",
+    "scope": [
+      "c20000000000004"
+    ],
+    "uncaught": false,
+    "x": 430,
+    "y": 160,
+    "wires": [
+      [
+        "c20000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "c20000000000007",
+    "z": "c20000000000001",
+    "type": "debug",
+    "name": "Request error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 680,
+    "y": 160,
+    "wires": []
+  }
+]

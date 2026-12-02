@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-suno-upload', {
+    category: 'network',
+    color: '#e8d8dd',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-suno-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['upload response'],
+    icon: 'suno.png',
+    paletteLabel: 'Suno upload',
+    label: function() { return this.name || 'Suno upload'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-suno-upload">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one upload request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-suno-upload">
+    <p>Upload an audio URL for use in Suno extend or cover operations. Use audio you have the right to upload.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string | object</span></dt>
+        <dd>A publicly accessible audio URL, or <code>{"audio_url":"https://example.com/audio.mp3","mode":"standard"}</code>. Optional fields include <code>name</code>, <code>persona_id</code> and <code>callback_url</code>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The complete response. A completed upload has <code>msg.payload.data.audio_id</code>. With a callback, an accepted response may contain only <code>msg.payload.task_id</code>; check that original task before using its result.</dd>
+    </dl>
+    <p>Requests can use credits and are never retried automatically. After a timeout, check application history before retrying.</p>
+</script>

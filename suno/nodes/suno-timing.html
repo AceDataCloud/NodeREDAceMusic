@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-suno-timing', {
+    category: 'network',
+    color: '#e8d8dd',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-suno-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['timing response'],
+    icon: 'suno.png',
+    paletteLabel: 'Suno timing',
+    label: function() { return this.name || 'Suno timing'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-suno-timing">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one timing request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-suno-timing">
+    <p>Retrieve lyric and audio timing for an existing Suno audio ID.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string | object</span></dt>
+        <dd>An audio ID, or <code>{"audio_id":"your-audio-id"}</code>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The complete API response. Word timing is available in <code>msg.payload.data.aligned_words</code> when provided.</dd>
+    </dl>
+    <p>The request can use credits and is never retried automatically. After a timeout, check application history before retrying.</p>
+</script>
