@@ -1,0 +1,35 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-suno-mp4', {
+    category: 'network',
+    color: '#e8d8dd',
+    defaults: {
+        name: { value: '' },
+        account: { value: '', type: 'acedatacloud-suno-account', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    outputLabels: ['MP4 response'],
+    icon: 'suno.png',
+    paletteLabel: 'Suno MP4',
+    label: function() { return this.name || 'Suno MP4'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-suno-mp4">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one MP4 request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-suno-mp4">
+    <p>Retrieve the MP4 video for an existing Suno audio ID.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">string | object</span></dt>
+        <dd>An audio ID, or <code>{"audio_id":"your-audio-id"}</code>.</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The complete API response. The video URL is in <code>msg.payload.data.video_url</code>; task and trace IDs are preserved when returned.</dd>
+    </dl>
+    <p>The request can use credits and is never retried automatically. After a timeout, check application history before retrying.</p>
+</script>

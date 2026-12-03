@@ -1,0 +1,115 @@
+[
+  {
+    "id": "e1c0de0000000001",
+    "type": "tab",
+    "label": "Export a Suno MP3",
+    "disabled": false,
+    "info": "Configure a Suno account and enter your existing audio ID before clicking Inject. Each export may use credits. The flow checks the task once; if still pending, check the same ID again."
+  },
+  {
+    "id": "e1c0de0000000002",
+    "type": "acedatacloud-suno-account",
+    "name": "Suno"
+  },
+  {
+    "id": "e1c0de0000000003",
+    "z": "e1c0de0000000001",
+    "type": "inject",
+    "name": "Enter an audio ID before exporting",
+    "props": [{ "p": "payload" }],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "{\"format\":\"mp3\",\"audio_id\":\"\"}",
+    "payloadType": "json",
+    "x": 190,
+    "y": 100,
+    "wires": [["e1c0de0000000004"]]
+  },
+  {
+    "id": "e1c0de0000000004",
+    "z": "e1c0de0000000001",
+    "type": "acedatacloud-suno-export",
+    "name": "Suno export",
+    "account": "e1c0de0000000002",
+    "x": 430,
+    "y": 100,
+    "wires": [["e1c0de0000000005", "e1c0de0000000006"]]
+  },
+  {
+    "id": "e1c0de0000000005",
+    "z": "e1c0de0000000001",
+    "type": "debug",
+    "name": "Save original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 700,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "e1c0de0000000006",
+    "z": "e1c0de0000000001",
+    "type": "delay",
+    "name": "Wait before one lookup",
+    "pauseType": "delay",
+    "timeout": "10",
+    "timeoutUnits": "seconds",
+    "x": 690,
+    "y": 110,
+    "wires": [["e1c0de0000000007"]]
+  },
+  {
+    "id": "e1c0de0000000007",
+    "z": "e1c0de0000000001",
+    "type": "acedatacloud-suno-task",
+    "name": "Check original task once",
+    "account": "e1c0de0000000002",
+    "x": 950,
+    "y": 110,
+    "wires": [["e1c0de0000000008"], ["e1c0de0000000008"]]
+  },
+  {
+    "id": "e1c0de0000000008",
+    "z": "e1c0de0000000001",
+    "type": "debug",
+    "name": "State and Suno response",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 1200,
+    "y": 110,
+    "wires": []
+  },
+  {
+    "id": "e1c0de0000000009",
+    "z": "e1c0de0000000001",
+    "type": "catch",
+    "name": "Suno error",
+    "scope": ["e1c0de0000000004", "e1c0de0000000007"],
+    "uncaught": false,
+    "x": 440,
+    "y": 170,
+    "wires": [["e1c0de0000000010"]]
+  },
+  {
+    "id": "e1c0de0000000010",
+    "z": "e1c0de0000000001",
+    "type": "debug",
+    "name": "Export or lookup error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 700,
+    "y": 170,
+    "wires": []
+  }
+]
