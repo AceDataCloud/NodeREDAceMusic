@@ -1,0 +1,35 @@
+[
+  {
+    "id": "d20000000000001",
+    "type": "tab",
+    "label": "Get a Suno MP4 video",
+    "disabled": false,
+    "info": "Configure a Suno account and enter an existing audio ID before clicking Inject. An MP4 request may use credits."
+  },
+  { "id": "d20000000000002", "type": "acedatacloud-suno-account", "name": "Suno" },
+  {
+    "id": "d20000000000003", "z": "d20000000000001", "type": "inject",
+    "name": "Enter an audio ID", "props": [{ "p": "payload" }], "repeat": "", "crontab": "",
+    "once": false, "onceDelay": 0.1, "payload": "", "payloadType": "str",
+    "x": 180, "y": 100, "wires": [["d20000000000004"]]
+  },
+  {
+    "id": "d20000000000004", "z": "d20000000000001", "type": "acedatacloud-suno-mp4",
+    "name": "", "account": "d20000000000002", "x": 430, "y": 100, "wires": [["d20000000000005"]]
+  },
+  {
+    "id": "d20000000000005", "z": "d20000000000001", "type": "debug",
+    "name": "MP4 response", "active": true, "tosidebar": true, "console": false,
+    "complete": "payload", "targetType": "msg", "x": 680, "y": 100, "wires": []
+  },
+  {
+    "id": "d20000000000006", "z": "d20000000000001", "type": "catch", "name": "Suno error",
+    "scope": ["d20000000000004"], "uncaught": false, "x": 430, "y": 160,
+    "wires": [["d20000000000007"]]
+  },
+  {
+    "id": "d20000000000007", "z": "d20000000000001", "type": "debug", "name": "Request error",
+    "active": true, "tosidebar": true, "console": false, "complete": "error", "targetType": "msg",
+    "x": 680, "y": 160, "wires": []
+  }
+]

@@ -25,7 +25,7 @@ RED.nodes.registerType('acedatacloud-suno-task', {
     <h3>Outputs</h3>
     <ol class="node-ports">
         <li>Completed tracks for a successful, terminal task.</li>
-        <li>Progress, previews, or a terminal result without playable audio, including WAV, MIDI and lyrics.</li>
+        <li>Progress, previews, or a terminal result without playable audio, including MP3, WAV, MIDI and lyrics.</li>
     </ol>
-    <p>Both outputs carry <code>msg.payload.id</code>, <code>state</code>, and <code>tracks</code>. The original endpoint response is in <code>msg.sunoResponse</code>, or <code>null</code> while unavailable. For example, a completed WAV URL is in <code>msg.sunoResponse.data[0].file_url</code> and MIDI notes are in <code>msg.sunoResponse.data</code>. Inspect <code>state</code> before another lookup. A Catch node receives task failures, mismatched IDs, and request errors.</p>
+    <p>Both outputs carry <code>msg.payload.id</code>, <code>state</code>, and <code>tracks</code>. The original endpoint response is in <code>msg.sunoResponse</code>, or <code>null</code> while unavailable. For example, a completed MP3 or WAV URL is in <code>msg.sunoResponse.data[0].file_url</code> and MIDI notes are in <code>msg.sunoResponse.data</code>. Inspect <code>state</code> before another lookup. A Catch node receives task failures, mismatched IDs, and request errors.</p>
 </script>

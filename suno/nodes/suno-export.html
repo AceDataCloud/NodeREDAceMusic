@@ -20,11 +20,11 @@ RED.nodes.registerType('acedatacloud-suno-export', {
     <div class="form-tips">Each input submits one export request that can use credits.</div>
 </script>
 <script type="text/html" data-help-name="acedatacloud-suno-export">
-    <p>Request a WAV file or MIDI note data for an existing Suno audio ID.</p>
+    <p>Request an MP3 or WAV file, or MIDI note data, for an existing Suno audio ID.</p>
     <h3>Inputs</h3>
     <dl class="message-properties">
         <dt>payload <span class="property-type">object</span></dt>
-        <dd><code>{"format":"wav","audio_id":"your-audio-id"}</code>. Use <code>midi</code> for MIDI data. An optional <code>callback_url</code> is passed to the API.</dd>
+        <dd><code>{"format":"wav","audio_id":"your-audio-id"}</code>. Use <code>mp3</code> for MP3 or <code>midi</code> for MIDI data. An optional <code>callback_url</code> is passed to the API.</dd>
     </dl>
     <h3>Output</h3>
     <dl class="message-properties">

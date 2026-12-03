@@ -11,7 +11,7 @@ module.exports = function register(RED) {
       }
       const format = typeof input.format === 'string' ? input.format.trim().toLowerCase() : '';
       const audioId = typeof input.audio_id === 'string' ? input.audio_id.trim() : '';
-      if (format !== 'wav' && format !== 'midi') throw new Error('Choose the wav or midi export format.');
+      if (!['mp3', 'wav', 'midi'].includes(format)) throw new Error('Choose the mp3, wav or midi export format.');
       if (!audioId) throw new Error('Enter an existing Suno audio_id.');
       const body = { audio_id: audioId, async: true };
       if (input.callback_url != null) {
