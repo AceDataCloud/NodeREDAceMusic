@@ -29,9 +29,14 @@ const digest = (algorithm, bytes, encoding) => crypto.createHash(algorithm).upda
   assert.equal(digest('sha256', bytes, 'hex'), expectedSha256);
   assert.equal('sha512-' + digest('sha512', bytes, 'base64'), expectedIntegrity);
   assert.equal(digest('sha1', bytes, 'hex'), metadata.dist.shasum);
+  const indexResponse = await fetch('https://registry.npmjs.org/@acedatacloud%2fnode-red-suno', { signal: AbortSignal.timeout(10000) });
+  assert.ok(indexResponse.ok, `npm index HTTP ${indexResponse.status}`);
+  const index = await indexResponse.json();
+  assert.equal(index['dist-tags'].latest, '1.4.0');
+  assert.ok(index.time['1.4.0']);
   const proof = { name: metadata.name, version: metadata.version, gitHead: metadata.gitHead,
     tarball: metadata.dist.tarball, sha256: expectedSha256, integrity: expectedIntegrity,
-    shasum: metadata.dist.shasum };
+    shasum: metadata.dist.shasum, latest: index['dist-tags'].latest, published_at: index.time['1.4.0'] };
   fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'suno-npm-1.4.0.tgz'), bytes);
   fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'suno-npm-proof.json'), JSON.stringify(proof, null, 2));
   console.log(JSON.stringify(proof));
