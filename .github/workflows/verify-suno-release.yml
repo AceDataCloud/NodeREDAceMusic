@@ -1,0 +1,23 @@
+name: Verify Suno 1.4.0 npm release
+on:
+  push:
+    branches: [ci/nodered-suno-1-4-0-verify-20261203]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .ci/verify-suno-release.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: suno-npm-1.4.0-proof
+          path: |
+            ${{ runner.temp }}/suno-npm-proof.json
+            ${{ runner.temp }}/suno-npm-1.4.0.tgz
+          if-no-files-found: error
