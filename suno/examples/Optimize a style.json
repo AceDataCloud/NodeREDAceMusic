@@ -1,0 +1,97 @@
+[
+  {
+    "id": "d100000000000001",
+    "type": "tab",
+    "label": "Optimize a Suno style",
+    "disabled": false,
+    "info": "Configure a Suno account and enter a style prompt. Each click can use credits."
+  },
+  {
+    "id": "d100000000000002",
+    "type": "acedatacloud-suno-account",
+    "name": "Suno"
+  },
+  {
+    "id": "d100000000000003",
+    "z": "d100000000000001",
+    "type": "inject",
+    "name": "Enter a style prompt",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "str",
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "d100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "d100000000000004",
+    "z": "d100000000000001",
+    "type": "acedatacloud-suno-style",
+    "name": "",
+    "account": "d100000000000002",
+    "x": 420,
+    "y": 100,
+    "wires": [
+      [
+        "d100000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "d100000000000005",
+    "z": "d100000000000001",
+    "type": "debug",
+    "name": "Optimized style",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 670,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "d100000000000006",
+    "z": "d100000000000001",
+    "type": "catch",
+    "name": "Suno error",
+    "scope": [
+      "d100000000000004"
+    ],
+    "uncaught": false,
+    "x": 420,
+    "y": 160,
+    "wires": [
+      [
+        "d100000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "d100000000000007",
+    "z": "d100000000000001",
+    "type": "debug",
+    "name": "Request error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 670,
+    "y": 160,
+    "wires": []
+  }
+]

@@ -1,0 +1,23 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-suno-style', {
+    category: 'network', color: '#e8d8dd',
+    defaults: { name: { value: '' }, account: { value: '', type: 'acedatacloud-suno-account', required: true } },
+    inputs: 1, outputs: 1, outputLabels: ['style response'], icon: 'suno.png',
+    paletteLabel: 'Suno style', label: function() { return this.name || 'Suno style'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-suno-style">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one style request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-suno-style">
+    <p>Optimize a music style description using the Suno Style API.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">string | object</span></dt>
+        <dd>A style prompt, or <code>{"prompt":"acoustic folk, fingerpicked guitar"}</code>.</dd></dl>
+    <h3>Output</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">object</span></dt>
+        <dd>The API response. The optimized style is in <code>msg.payload.data.upsampled_tags</code>.</dd></dl>
+    <p>The request can use credits and is never retried automatically. After a timeout, check application history before retrying.</p>
+</script>

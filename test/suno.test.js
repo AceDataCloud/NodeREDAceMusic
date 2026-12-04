@@ -6,7 +6,7 @@ const { once } = require('node:events');
 const path = require('node:path');
 const helper = require('node-red-node-test-helper');
 const packageDirectory = process.env.NODE_RED_SUNO_TEST_PACKAGE;
-const nodes = ['suno-account', 'suno-generate', 'suno-lyrics', 'suno-export', 'suno-mp4', 'suno-timing', 'suno-upload', 'suno-task'].map(name => require(packageDirectory
+const nodes = ['suno-account', 'suno-generate', 'suno-lyrics', 'suno-style', 'suno-vox', 'suno-export', 'suno-mp4', 'suno-timing', 'suno-upload', 'suno-task'].map(name => require(packageDirectory
   ? require.resolve('@acedatacloud/node-red-suno/nodes/' + name, { paths: [path.resolve(packageDirectory)] })
   : '../suno/nodes/' + name));
 
@@ -28,6 +28,10 @@ function load(token = 'fixture-token') {
     { id: 'accepted', type: 'helper', z: 'tab' },
     { id: 'lyrics', type: 'acedatacloud-suno-lyrics', z: 'tab', x: 100, y: 120, account: 'account', wires: [['lyric-result']] },
     { id: 'lyric-result', type: 'helper', z: 'tab' },
+    { id: 'style', type: 'acedatacloud-suno-style', z: 'tab', x: 100, y: 120, account: 'account', wires: [['style-result']] },
+    { id: 'style-result', type: 'helper', z: 'tab' },
+    { id: 'vox', type: 'acedatacloud-suno-vox', z: 'tab', x: 100, y: 120, account: 'account', wires: [['vox-result']] },
+    { id: 'vox-result', type: 'helper', z: 'tab' },
     { id: 'export', type: 'acedatacloud-suno-export', z: 'tab', x: 100, y: 120, account: 'account', wires: [['exported']] },
     { id: 'exported', type: 'helper', z: 'tab' },
     { id: 'mp4', type: 'acedatacloud-suno-mp4', z: 'tab', x: 100, y: 120, account: 'account', wires: [['mp4-result']] },
@@ -39,7 +43,7 @@ function load(token = 'fixture-token') {
     { id: 'task', type: 'acedatacloud-suno-task', z: 'tab', x: 100, y: 140, account: 'account', wires: [['tracks'], ['progress']] },
     { id: 'tracks', type: 'helper', z: 'tab' },
     { id: 'progress', type: 'helper', z: 'tab' },
-    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'lyrics', 'export', 'mp4', 'timing', 'upload', 'task'], wires: [['errors']] },
+    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'lyrics', 'style', 'vox', 'export', 'mp4', 'timing', 'upload', 'task'], wires: [['errors']] },
     { id: 'errors', type: 'helper', z: 'tab' }
   ], { account: { token } });
 }
@@ -49,6 +53,114 @@ async function observe(from, to, msg) {
   helper.getNode(from).receive(msg);
   return (await received)[0];
 }
+
+for (const input of ['  acoustic folk  ', { prompt: '  acoustic folk  ' }]) {
+  test('optimizes a style and preserves the documented response', async t => {
+    await load();
+    const calls = [];
+    const result = { success: true, task_id: id, trace_id: 'trace-style', data: { upsampled_tags: 'Warm acoustic folk' } };
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+      calls.push({ url, options });
+      return Response.json(result);
+    });
+    const output = await observe('style', 'style-result', { topic: 'music', payload: input });
+    assert.equal(output.topic, 'music');
+    assert.deepEqual(output.payload, result);
+    assert.equal(output.aceService, 'suno');
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, 'https://api.acedata.cloud/suno/style');
+    assert.deepEqual(JSON.parse(calls[0].options.body), { prompt: 'acoustic folk' });
+    assert.equal(calls[0].options.headers.Authorization, 'Bearer fixture-token');
+    assert.equal(calls[0].options.redirect, 'error');
+    assert.ok(!JSON.stringify(output).includes('fixture-token'));
+  });
+}
+
+for (const payload of ['', {}, { prompt: '' }, 7]) {
+  test('rejects an empty style prompt before sending: ' + JSON.stringify(payload), async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch');
+    const output = await observe('style', 'errors', { payload });
+    assert.match(output.error.message, /style prompt/i);
+    assert.equal(fetch.mock.callCount(), 0);
+  });
+}
+
+test('reports an incomplete style response without retrying', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true, task_id: id, data: {} }));
+  const output = await observe('style', 'errors', { payload: 'folk' });
+  assert.match(output.error.message, /did not return an optimized style/i);
+  assert.match(output.error.message, /suno-task-fixture/);
+  assert.equal(fetch.mock.callCount(), 1);
+});
+
+test('submits one vocal segment and checks the original task', async t => {
+  await load();
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push({ url, options });
+    if (url.endsWith('/suno/vox')) return Response.json({ success: true, task_id: id, trace_id: 'trace-vox' });
+    return Response.json({ id, finished_at: 1700000000, response: {
+      success: true, task_id: id, data: { id: 'vox-id', source_clip_id: 'song-1', status: 'complete',
+        vocal_audio_url: 'https://example.test/vocal.mp3' }
+    } });
+  });
+  helper.getNode('vox-result').on('input', msg => helper.getNode('task').receive(msg));
+  const received = once(helper.getNode('progress'), 'input', { signal: AbortSignal.timeout(3000) });
+  helper.getNode('vox').receive({ topic: 'music', payload: {
+    audio_id: ' song-1 ', vocal_start: 1.5, vocal_end: 20, callback_url: 'https://example.test/callback'
+  } });
+  const output = (await received)[0];
+  assert.equal(output.topic, 'music');
+  assert.equal(output.payload.id, id);
+  assert.equal(output.payload.state, 'complete');
+  assert.equal(output.sunoResponse.data.id, 'vox-id');
+  assert.equal(output.sunoOperation, 'vox');
+  assert.equal(output.sunoTraceId, 'trace-vox');
+  assert.deepEqual(calls.map(call => call.url), [
+    'https://api.acedata.cloud/suno/vox', 'https://api.acedata.cloud/suno/tasks'
+  ]);
+  assert.deepEqual(JSON.parse(calls[0].options.body), {
+    audio_id: 'song-1', vocal_start: 1.5, vocal_end: 20, async: true, callback_url: 'https://example.test/callback'
+  });
+  assert.deepEqual(JSON.parse(calls[1].options.body), { action: 'retrieve', id });
+  assert.ok(!JSON.stringify(output).includes('fixture-token'));
+});
+
+for (const payload of [null, {}, { audio_id: 'song', vocal_start: -1, vocal_end: 3 },
+  { audio_id: 'song', vocal_start: 0, vocal_end: 30 }, { audio_id: 'song', vocal_start: 4, vocal_end: 4 },
+  { audio_id: 'song', vocal_start: '0', vocal_end: 3 },
+  { audio_id: 'song', vocal_start: 0, vocal_end: 10, callback_url: 'https://user:pass@example.test' }]) {
+  test('rejects an invalid vocal request before sending: ' + JSON.stringify(payload), async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch');
+    const output = await observe('vox', 'errors', { payload });
+    assert.match(output.error.message, /request object|audio_id|vocal range|callback URL/i);
+    assert.equal(fetch.mock.callCount(), 0);
+  });
+}
+
+for (const node of ['style', 'vox']) {
+  test('does not retry or expose response content when ' + node + ' is rate limited', async t => {
+    await load();
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('private diagnostic', { status: 429 }));
+    const payload = node === 'style' ? 'folk' : { audio_id: 'song', vocal_start: 0, vocal_end: 10 };
+    const output = await observe(node, 'errors', { payload });
+    assert.match(output.error.message, /HTTP 429/);
+    assert.equal(fetch.mock.callCount(), 1);
+    assert.ok(!JSON.stringify(output).includes('private diagnostic'));
+    assert.ok(!JSON.stringify(output).includes('fixture-token'));
+  });
+}
+
+test('does not treat a vocal response without a task ID as accepted', async t => {
+  await load();
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true, data: { id: 'vox-id' } }));
+  const output = await observe('vox', 'errors', { payload: { audio_id: 'song', vocal_start: 0, vocal_end: 10 } });
+  assert.match(output.error.message, /did not return a task ID/i);
+  assert.equal(fetch.mock.callCount(), 1);
+});
 
 test('generates lyric candidates from a string without losing the response or message context', async t => {
   await load();
