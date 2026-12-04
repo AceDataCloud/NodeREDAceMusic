@@ -1,0 +1,97 @@
+[
+  {
+    "id": "e200000000000001",
+    "type": "tab",
+    "label": "Get an image seed",
+    "disabled": false,
+    "info": "Configure an account with Midjourney access and enter an existing image ID. Each click can use credits."
+  },
+  {
+    "id": "e200000000000002",
+    "type": "acedatacloud-midjourney-account",
+    "name": "Midjourney"
+  },
+  {
+    "id": "e200000000000003",
+    "z": "e200000000000001",
+    "type": "inject",
+    "name": "Enter input before requesting",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "str",
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "e200000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "e200000000000004",
+    "z": "e200000000000001",
+    "type": "acedatacloud-midjourney-seed",
+    "name": "",
+    "account": "e200000000000002",
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "e200000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "e200000000000005",
+    "z": "e200000000000001",
+    "type": "debug",
+    "name": "Midjourney response",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 700,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "e200000000000006",
+    "z": "e200000000000001",
+    "type": "catch",
+    "name": "Midjourney error",
+    "scope": [
+      "e200000000000004"
+    ],
+    "uncaught": false,
+    "x": 430,
+    "y": 160,
+    "wires": [
+      [
+        "e200000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "e200000000000007",
+    "z": "e200000000000001",
+    "type": "debug",
+    "name": "Request error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 700,
+    "y": 160,
+    "wires": []
+  }
+]

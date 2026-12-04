@@ -1,7 +1,7 @@
 {
   "name": "@acedatacloud/node-red-midjourney",
-  "version": "1.0.0",
-  "description": "Generate, edit and animate Midjourney images in Node-RED with an Ace Data Cloud key that has Midjourney access.",
+  "version": "1.1.0",
+  "description": "Generate, edit, describe and animate Midjourney images, and retrieve seeds and tasks in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",
   "homepage": "https://github.com/AceDataCloud/NodeREDAceMusic/tree/main/midjourney#readme",
@@ -35,6 +35,8 @@
     "nodes": {
       "acedatacloud-midjourney-account": "nodes/midjourney-account.js",
       "acedatacloud-midjourney-generate": "nodes/midjourney-generate.js",
+      "acedatacloud-midjourney-describe": "nodes/midjourney-describe.js",
+      "acedatacloud-midjourney-seed": "nodes/midjourney-seed.js",
       "acedatacloud-midjourney-task": "nodes/midjourney-task.js"
     }
   }

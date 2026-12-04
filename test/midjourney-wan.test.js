@@ -3,7 +3,9 @@
 const { after, afterEach, before, test } = require('node:test');
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
+const path = require('node:path');
 const helper = require('node-red-node-test-helper');
+const packageDirectory = process.env.NODE_RED_MIDJOURNEY_TEST_PACKAGE;
 
 helper.init(require.resolve('node-red'));
 before(() => helper.startServer());
@@ -31,8 +33,11 @@ const services = [
 
 function load(service, { token = 'fixture-token', operation } = {}) {
   const prefix = 'acedatacloud-' + service;
-  const modules = ['account', 'generate', 'task'].map(role => require(`../${service}/nodes/${service}-${role}`));
-  return helper.load(modules, [
+  const roles = ['account', 'generate', 'task', ...(service === 'midjourney' ? ['describe', 'seed'] : [])];
+  const modules = roles.map(role => require(service === 'midjourney' && packageDirectory
+    ? require.resolve('@acedatacloud/node-red-midjourney/nodes/midjourney-' + role, { paths: [path.resolve(packageDirectory)] })
+    : `../${service}/nodes/${service}-${role}`));
+  const flow = [
     { id: 'tab', type: 'tab' },
     { id: 'account', type: prefix + '-account', name: service },
     { id: 'generate', type: prefix + '-generate', z: 'tab', x: 100, y: 80, account: 'account', operation, wires: [['accepted']] },
@@ -40,9 +45,16 @@ function load(service, { token = 'fixture-token', operation } = {}) {
     { id: 'task', type: prefix + '-task', z: 'tab', x: 100, y: 140, account: 'account', wires: [['result'], ['pending']] },
     { id: 'result', type: 'helper', z: 'tab' },
     { id: 'pending', type: 'helper', z: 'tab' },
-    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'task'], wires: [['errors']] },
+    { id: 'catch', type: 'catch', z: 'tab', x: 100, y: 200, scope: ['generate', 'task', 'describe', 'seed'], wires: [['errors']] },
     { id: 'errors', type: 'helper', z: 'tab' }
-  ], { account: { token } });
+  ];
+  if (service === 'midjourney') flow.push(
+    { id: 'describe', type: prefix + '-describe', z: 'tab', x: 100, y: 170, account: 'account', wires: [['description-result']] },
+    { id: 'description-result', type: 'helper', z: 'tab' },
+    { id: 'seed', type: prefix + '-seed', z: 'tab', x: 100, y: 190, account: 'account', wires: [['seed-result']] },
+    { id: 'seed-result', type: 'helper', z: 'tab' }
+  );
+  return helper.load(modules, flow, { account: { token } });
 }
 
 async function observe(from, to, msg) {
@@ -218,4 +230,87 @@ test('Midjourney can look up an existing Describe task', async t => {
   }));
   const output = await observe('task', 'result', { payload: id });
   assert.deepEqual(output.payload, { id, state: 'succeeded', result: { descriptions } });
+});
+
+for (const payload of [imageUrl, { image_url: imageUrl }]) {
+  test('Midjourney describes an image and preserves the direct response', async t => {
+    await load('midjourney');
+    const response = { descriptions: ['A lantern by the lake', 'A lantern in the fog'], trace_id: 'trace-describe' };
+    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(response));
+    const output = await observe('describe', 'description-result', { topic: 'creative work', payload });
+    assert.equal(output.topic, 'creative work');
+    assert.deepEqual(output.payload, response);
+    assert.equal(output.aceService, 'midjourney');
+    assert.equal(fetch.mock.callCount(), 1);
+    const [url, options] = fetch.mock.calls[0].arguments;
+    assert.equal(url, 'https://api.acedata.cloud/midjourney/describe');
+    assert.deepEqual(JSON.parse(options.body), { image_url: imageUrl });
+    assert.equal(options.headers.Authorization, 'Bearer fixture-token');
+    assert.equal(options.redirect, 'error');
+    assert.ok(!JSON.stringify(output).includes('fixture-token'));
+  });
+}
+
+for (const payload of ['', 'file:///private/image.png', 'https://user:pass@example.org/image.png', {}]) {
+  test('Midjourney rejects an invalid Describe input before sending: ' + JSON.stringify(payload), async t => {
+    await load('midjourney');
+    const fetch = t.mock.method(globalThis, 'fetch');
+    const output = await observe('describe', 'errors', { payload });
+    assert.match(output.error.message, /image URL/i);
+    assert.equal(fetch.mock.callCount(), 0);
+  });
+}
+
+for (const [payload, value] of [['image-1', '123456'], [{ image_id: ' image-1 ' }, 0]]) {
+  test('Midjourney retrieves the seed of an existing image', async t => {
+    await load('midjourney');
+    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ seed: value }));
+    const output = await observe('seed', 'seed-result', { topic: 'creative work', payload });
+    assert.deepEqual(output.payload, { seed: value });
+    assert.equal(output.topic, 'creative work');
+    assert.equal(output.aceService, 'midjourney');
+    assert.equal(fetch.mock.callCount(), 1);
+    const [url, options] = fetch.mock.calls[0].arguments;
+    assert.equal(url, 'https://api.acedata.cloud/midjourney/seed');
+    assert.deepEqual(JSON.parse(options.body), { image_id: 'image-1' });
+    assert.equal(options.headers.Authorization, 'Bearer fixture-token');
+  });
+}
+
+for (const node of ['describe', 'seed']) {
+  test('Midjourney does not retry or expose response content when ' + node + ' is rate limited', async t => {
+    await load('midjourney');
+    const fetch = t.mock.method(globalThis, 'fetch', async () => new Response('private diagnostic', { status: 429 }));
+    const output = await observe(node, 'errors', { payload: node === 'describe' ? imageUrl : 'image-1' });
+    assert.match(output.error.message, /HTTP 429/);
+    assert.equal(fetch.mock.callCount(), 1);
+    assert.ok(!JSON.stringify(output).includes('private diagnostic'));
+    assert.ok(!JSON.stringify(output).includes('fixture-token'));
+  });
+
+  test('Midjourney rejects an incomplete ' + node + ' response without retrying', async t => {
+    await load('midjourney');
+    const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ success: true }));
+    const output = await observe(node, 'errors', { payload: node === 'describe' ? imageUrl : 'image-1' });
+    assert.match(output.error.message, /did not return/i);
+    assert.equal(fetch.mock.callCount(), 1);
+  });
+}
+
+test('Midjourney rejects a missing image ID before requesting a seed', async t => {
+  await load('midjourney');
+  const fetch = t.mock.method(globalThis, 'fetch');
+  const output = await observe('seed', 'errors', { payload: {} });
+  assert.match(output.error.message, /image ID/i);
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('Midjourney can look up an existing Seed task, including seed zero', async t => {
+  await load('midjourney');
+  const taskId = 'seed-fixture';
+  t.mock.method(globalThis, 'fetch', async () => Response.json({
+    id: taskId, type: 'seed', finished_at: 1700000000, response: { seed: 0 }
+  }));
+  const output = await observe('task', 'result', { payload: taskId });
+  assert.deepEqual(output.payload, { id: taskId, state: 'succeeded', result: { seed: 0 } });
 });

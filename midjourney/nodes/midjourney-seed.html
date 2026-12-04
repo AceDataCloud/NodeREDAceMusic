@@ -1,0 +1,23 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-midjourney-seed', {
+    category: 'network', color: '#dbe4ff',
+    defaults: { name: { value: '' }, account: { value: '', type: 'acedatacloud-midjourney-account', required: true } },
+    inputs: 1, outputs: 1, outputLabels: ['seed'], icon: 'midjourney.png',
+    paletteLabel: 'Midjourney seed', label: function() { return this.name || 'Midjourney seed'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-midjourney-seed">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one Seed request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-midjourney-seed">
+    <p>Get the seed of an existing Midjourney image using an application with access.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">string | object</span></dt>
+        <dd>An existing image ID, or <code>{"image_id":"your-image-id"}</code>.</dd></dl>
+    <h3>Output</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">object</span></dt>
+        <dd>The synchronous API response; the seed is in <code>msg.payload.seed</code>.</dd></dl>
+    <p>A request can use credits and is never retried automatically. After a timeout, check application history before retrying.</p>
+</script>

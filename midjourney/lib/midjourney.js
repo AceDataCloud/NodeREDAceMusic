@@ -17,11 +17,11 @@ function inputHandler(RED, node, config, handle) {
   });
 }
 
-async function post(path, body, token) {
+async function post(path, body, token, timeoutMs = 30000) {
   const response = await fetch('https://api.acedata.cloud/midjourney/' + path, {
     method: 'POST',
     redirect: 'error',
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(timeoutMs),
     headers: {
       Authorization: 'Bearer ' + token,
       Accept: 'application/json',
@@ -91,7 +91,7 @@ function generationRequest(path, payload) {
 function completedResult(record) {
   const {
     image_url, raw_image_url, image_id, image_width, image_height, raw_image_width, raw_image_height,
-    sub_image_urls, actions, video_id, video_urls, descriptions
+    sub_image_urls, actions, video_id, video_urls, descriptions, seed
   } = record.response || {};
   const result = {};
   if (isHttps(image_url)) result.image_url = image_url;
@@ -99,9 +99,10 @@ function completedResult(record) {
   if (Array.isArray(sub_image_urls)) result.sub_image_urls = sub_image_urls.filter(isHttps);
   if (Array.isArray(video_urls)) result.video_urls = video_urls.filter(isHttps);
   if (Array.isArray(descriptions)) result.descriptions = descriptions.filter(isText);
+  if (isText(seed) || (Number.isSafeInteger(seed) && seed >= 0)) result.seed = seed;
   const hasImages = result.raw_image_url || result.image_url || result.sub_image_urls?.length;
   const hasOutput = record.type === 'videos' ? result.video_urls?.length :
-    hasImages || result.video_urls?.length || result.descriptions?.length;
+    hasImages || result.video_urls?.length || result.descriptions?.length || result.seed !== undefined;
   if (!hasOutput) throw new Error('The completed Midjourney task has no usable result.');
 
   const metadata = { image_id, image_width, image_height, raw_image_width, raw_image_height, actions, video_id };
