@@ -1,0 +1,23 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-suno-vox', {
+    category: 'network', color: '#e8d8dd',
+    defaults: { name: { value: '' }, account: { value: '', type: 'acedatacloud-suno-account', required: true } },
+    inputs: 1, outputs: 1, outputLabels: ['accepted task ID'], icon: 'suno.png',
+    paletteLabel: 'Suno vocal segment', label: function() { return this.name || 'Suno vocal segment'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-suno-vox">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Use audio you have permission to process. Each input can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-suno-vox">
+    <p>Extract a vocal segment from an existing Suno audio ID for use in a VOX singer style.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">object</span></dt>
+        <dd><code>{"audio_id":"your-audio-id","vocal_start":0,"vocal_end":10}</code>. Times are seconds; the end must be after the start and the segment shorter than 30 seconds. An optional <code>callback_url</code> may be supplied.</dd></dl>
+    <h3>Output</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">string</span></dt>
+        <dd>The original task ID. Connect it to <b>Suno task</b> with the same account. On completion, the VOX ID is in <code>msg.sunoResponse.data.id</code>.</dd></dl>
+    <p>The request can use credits and is never retried automatically. After a timeout, check application history before retrying.</p>
+</script>

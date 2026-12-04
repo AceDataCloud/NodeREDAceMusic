@@ -2,7 +2,7 @@
 
 ![Suno](https://raw.githubusercontent.com/AceDataCloud/NodeREDAceMusic/main/suno/nodes/icons/suno.png)
 
-Generate lyrics, submit Suno audio jobs, upload references, retrieve timing, export MP3, WAV, MIDI or MP4, and retrieve results with separate nodes. Install this package on its own or alongside the Ace media collection.
+Generate lyrics, optimize styles, extract vocal segments, submit Suno audio jobs, upload references, retrieve timing, export MP3, WAV, MIDI or MP4, and retrieve results with separate nodes. Install this package on its own or alongside the Ace media collection.
 
 ## Install
 
@@ -38,6 +38,20 @@ Import **Examples → @acedatacloud/node-red-suno → Generate lyrics**, or add 
 ```
 
 `model` may be `default` or `remi-v1`; an omitted model uses `default`. The node makes one synchronous request and returns the API response in `msg.payload`. Candidates are in `msg.payload.data`, including their lyric text and titles when provided. The request can use credits. A Catch node receives errors; after a timeout, check application history before retrying.
+
+## Optimize a style
+
+Import **Examples → @acedatacloud/node-red-suno → Optimize a style**, or add **Suno style** and select your account. Send a prompt string or `{"prompt":"acoustic folk, fingerpicked guitar"}`. The synchronous API response is in `msg.payload`; the optimized description is in `msg.payload.data.upsampled_tags`. The request can use credits and is never retried automatically. After a timeout, check application history before retrying. [Style guide](https://platform.acedata.cloud/documents/suno-style-integration)
+
+## Extract a vocal segment
+
+Import **Examples → @acedatacloud/node-red-suno → Extract a vocal segment**, or add **Suno vocal segment** and select your account. Use an existing audio ID that you have permission to process:
+
+```json
+{"audio_id":"your-audio-id","vocal_start":0,"vocal_end":10}
+```
+
+Times are seconds; `0 ≤ vocal_start < vocal_end`, and the segment must be shorter than 30 seconds. An optional HTTP or HTTPS `callback_url` may be supplied. The node sends one asynchronous request and outputs the original task ID as a string. Check that ID using **Suno task** with the same account. On completion, the VOX ID is in `msg.sunoResponse.data.id` and the temporary vocal audio URL may be in `msg.sunoResponse.data.vocal_audio_url`. Use the VOX ID with the original audio ID and time range when creating a singer style. Requests can use credits and are not retried automatically. [VOX guide](https://platform.acedata.cloud/documents/suno-vox-integration)
 
 ## Export MP3, WAV or MIDI
 

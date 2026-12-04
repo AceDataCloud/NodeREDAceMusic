@@ -1,0 +1,154 @@
+[
+  {
+    "id": "d200000000000001",
+    "type": "tab",
+    "label": "Extract a Suno vocal segment",
+    "disabled": false,
+    "info": "Configure a Suno account and enter an authorized audio ID before clicking Inject. Each request can use credits. The task is checked once; keep its ID to check again if pending."
+  },
+  {
+    "id": "d200000000000002",
+    "type": "acedatacloud-suno-account",
+    "name": "Suno"
+  },
+  {
+    "id": "d200000000000003",
+    "z": "d200000000000001",
+    "type": "inject",
+    "name": "Enter an audio ID and range",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "{\"audio_id\":\"\",\"vocal_start\":0,\"vocal_end\":10}",
+    "payloadType": "json",
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "d200000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "d200000000000004",
+    "z": "d200000000000001",
+    "type": "acedatacloud-suno-vox",
+    "name": "",
+    "account": "d200000000000002",
+    "x": 420,
+    "y": 100,
+    "wires": [
+      [
+        "d200000000000005",
+        "d200000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "d200000000000005",
+    "z": "d200000000000001",
+    "type": "debug",
+    "name": "Save original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 700,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "d200000000000006",
+    "z": "d200000000000001",
+    "type": "delay",
+    "name": "Wait once before lookup",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "x": 700,
+    "y": 120,
+    "wires": [
+      [
+        "d200000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "d200000000000007",
+    "z": "d200000000000001",
+    "type": "acedatacloud-suno-task",
+    "name": "",
+    "account": "d200000000000002",
+    "x": 930,
+    "y": 120,
+    "wires": [
+      [
+        "d200000000000008"
+      ],
+      [
+        "d200000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "d200000000000008",
+    "z": "d200000000000001",
+    "type": "debug",
+    "name": "Task and VOX response",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 1180,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "d200000000000009",
+    "z": "d200000000000001",
+    "type": "catch",
+    "name": "Suno error",
+    "scope": [
+      "d200000000000004",
+      "d200000000000007"
+    ],
+    "uncaught": false,
+    "x": 700,
+    "y": 180,
+    "wires": [
+      [
+        "d20000000000000a"
+      ]
+    ]
+  },
+  {
+    "id": "d20000000000000a",
+    "z": "d200000000000001",
+    "type": "debug",
+    "name": "Request error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 930,
+    "y": 180,
+    "wires": []
+  }
+]
