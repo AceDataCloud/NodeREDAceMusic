@@ -27,7 +27,7 @@ RED.nodes.registerType('acedatacloud-midjourney-task', {
     </dl>
     <h3>Outputs</h3>
     <ol class="node-ports">
-        <li>A succeeded task. Read <code>msg.payload.result.raw_image_url</code> for the original image, <code>sub_image_urls</code> for split images, or <code>video_urls</code> for clips. A Describe task returns <code>descriptions</code>.</li>
+        <li>A succeeded task. Read <code>msg.payload.result.raw_image_url</code> for the original image, <code>sub_image_urls</code> for split images, or <code>video_urls</code> for clips. Describe and Seed tasks return <code>descriptions</code> and <code>seed</code>.</li>
         <li>A pending task. Save <code>msg.payload.id</code> and pass it back as <code>msg.payload</code> for another lookup.</li>
     </ol>
     <p>A Catch node receives failed tasks, mismatched IDs, missing results, and HTTP or transport errors.</p>

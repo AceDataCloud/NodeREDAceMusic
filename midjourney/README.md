@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/AceDataCloud/NodeREDAceMusic/main/midjourney/nodes/icons/midjourney.png" alt="Midjourney" width="64" height="64">
 
-Generate or edit a Midjourney image, animate an image, or retrieve an existing result in a Node-RED flow. Both nodes use one Midjourney account configuration.
+Generate, edit, describe or animate a Midjourney image, retrieve its seed, or check an existing task in a Node-RED flow. The nodes use one Midjourney account configuration.
 
 ## Install
 
@@ -25,4 +25,10 @@ npm install @acedatacloud/node-red-midjourney
 
 **Midjourney generate** takes a [Midjourney request](https://platform.acedata.cloud/api/v1/services/midjourney/?lang=en) in `msg.payload`. Select **Imagine**, **Edit**, or **Video** in the editor. Imagine accepts a prompt or an action with an existing `image_id`. Edit and video generation use a prompt and an `image_url`. Video extension uses `action: "extend"` and the original `video_id`. The node sets `async: true` and outputs the original task ID as a string.
 
-**Midjourney task** accepts that ID or one copied from application history. Its outputs carry `{ id, state, result }`. Finished results can include `raw_image_url`, `image_url`, `sub_image_urls`, `image_id`, and available `actions`, or `video_urls` and `video_id`. Existing Describe tasks return `descriptions`. The second output carries pending tasks with `result: null`. A Catch node receives failed tasks and request errors.
+**Midjourney task** accepts that ID or one copied from application history. Its outputs carry `{ id, state, result }`. Finished results can include `raw_image_url`, `image_url`, `sub_image_urls`, `image_id`, and available `actions`, or `video_urls` and `video_id`. Existing Describe or Seed tasks return `descriptions` or `seed`. The second output carries pending tasks with `result: null`. A Catch node receives failed tasks and request errors.
+
+## Describe an image or retrieve a seed
+
+Import **Describe an image** or **Get an image seed** from the package examples, and configure the same account. **Midjourney describe** accepts an HTTP or HTTPS image URL as a string or `{"image_url":"https://example.com/image.jpg"}`. It sends one synchronous request and returns the API response, including `msg.payload.descriptions`.
+
+**Midjourney seed** accepts an existing image ID as a string or `{"image_id":"your-image-id"}`. It sends one synchronous request and returns `msg.payload.seed`. Include `/midjourney/describe` or `/midjourney/seed` in the key's Allowed APIs when applicable. Each request can use credits; no request is retried automatically. Check application history before repeating an uncertain submission.

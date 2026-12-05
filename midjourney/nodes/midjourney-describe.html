@@ -1,0 +1,23 @@
+<script type="text/javascript">
+RED.nodes.registerType('acedatacloud-midjourney-describe', {
+    category: 'network', color: '#dbe4ff',
+    defaults: { name: { value: '' }, account: { value: '', type: 'acedatacloud-midjourney-account', required: true } },
+    inputs: 1, outputs: 1, outputLabels: ['descriptions'], icon: 'midjourney.png',
+    paletteLabel: 'Midjourney describe', label: function() { return this.name || 'Midjourney describe'; }
+});
+</script>
+<script type="text/html" data-template-name="acedatacloud-midjourney-describe">
+    <div class="form-row"><label for="node-input-name">Name</label><input id="node-input-name" type="text"></div>
+    <div class="form-row"><label for="node-input-account">Account</label><input id="node-input-account" type="text"></div>
+    <div class="form-tips">Each input sends one Describe request that can use credits.</div>
+</script>
+<script type="text/html" data-help-name="acedatacloud-midjourney-describe">
+    <p>Describe a directly accessible image using an application with Midjourney access.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">string | object</span></dt>
+        <dd>An HTTP or HTTPS image URL, or <code>{"image_url":"https://example.com/image.jpg"}</code>.</dd></dl>
+    <h3>Output</h3>
+    <dl class="message-properties"><dt>payload <span class="property-type">object</span></dt>
+        <dd>The synchronous API response; descriptions are in <code>msg.payload.descriptions</code>.</dd></dl>
+    <p>A request can use credits and is never retried automatically. After a timeout, check application history before retrying.</p>
+</script>
