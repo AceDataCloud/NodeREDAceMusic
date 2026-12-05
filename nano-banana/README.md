@@ -23,6 +23,6 @@ npm install @acedatacloud/node-red-nano-banana
 
 **Nano Banana generate** takes a [request object](https://docs.acedata.cloud/openapi/nano-banana.json) in `msg.payload`. The node sets `async: true` and returns the original task ID as a string.
 
-For editing, send `action: "edit"` with a prompt and one or more reference URLs in `image_urls`. The result includes `data[].image_url`.
+For editing, send `action: "edit"` with a prompt and one or more reference URLs in `image_urls`. Omit `aspect_ratio` to let the API choose using the reference image when available, or pass `auto` or a supported ratio explicitly. The result includes `data[].image_url`.
 
-**Nano Banana task** accepts that ID or one copied from application history. Its outputs carry `{ id, state, result }`. The first output carries a finished result. The second carries a pending task with `result: null`. A Catch node receives failed tasks and request errors.
+**Nano Banana task** accepts that ID or one copied from application history. Its outputs carry `{ id, state, result }`. The first output carries a finished result with usable images; failed or unfinished image items are not returned. The second carries a pending task with `result: null`, including while a preview is still being processed. A Catch node receives failed tasks, mismatched task or trace IDs, missing usable images, and request errors.

@@ -1,7 +1,8 @@
 'use strict';
 
 const succeeded = new Set(['succeeded', 'completed', 'complete', 'success']);
-const failed = new Set(['failed', 'failure', 'error', 'cancelled', 'canceled']);
+const failed = new Set(['failed', 'failure', 'error', 'cancelled', 'canceled', 'rejected']);
+const pending = new Set(['pending', 'queued', 'processing', 'running', 'in_progress', 'accepted', 'submitted', 'waiting']);
 
 function inputHandler(RED, node, config, handle) {
   RED.nodes.createNode(node, config);
@@ -51,18 +52,35 @@ function isHttps(value) {
   return parseUrl(value)?.protocol === 'https:';
 }
 
+function states(value) {
+  return [value?.state, value?.status]
+    .filter(state => typeof state === 'string')
+    .map(state => state.trim().toLowerCase())
+    .filter(Boolean);
+}
+
 function taskResult(record, id) {
   if (!record || !Object.keys(record).length) throw new Error('No matching Nano Banana task was found.');
   const response = record.response;
   if (record.id !== id || (response?.task_id != null && response.task_id !== id)) {
     throw new Error('The task ID in the response does not match the requested ID.');
   }
-  const state = String(response?.state || response?.status || record.state || record.status || '').toLowerCase();
-  if (record.error || response?.error || response?.success === false || failed.has(state)) {
+  if (isText(record.trace_id) && isText(response?.trace_id) && record.trace_id !== response.trace_id) {
+    throw new Error('The trace ID in the response does not match the original task.');
+  }
+  const outerStates = states(record);
+  const responseStates = states(response);
+  if (outerStates.some(state => pending.has(state))) return { id, state: 'pending', result: null };
+  if (record.error || record.success === false || response?.error || response?.success === false ||
+      [...outerStates, ...responseStates].some(state => failed.has(state))) {
     throw new Error('The Nano Banana task failed. Check the original task in application history.');
   }
-  const finished = succeeded.has(state) || (Number.isFinite(record.finished_at) && record.finished_at > 0);
-  if (!finished) return { id, state: 'pending', result: null };
+  const finishedAt = Number.isFinite(record.finished_at) && record.finished_at > 0;
+  const explicitlyUnfinished = Object.prototype.hasOwnProperty.call(record, 'finished_at') && !finishedAt;
+  if (explicitlyUnfinished || responseStates.some(state => pending.has(state)) ||
+      (!finishedAt && !outerStates.some(state => succeeded.has(state)))) {
+    return { id, state: 'pending', result: null };
+  }
   return { id, state: 'succeeded', result: completedResult(response) };
 }
 
@@ -81,7 +99,8 @@ function generationRequest(payload) {
 
 function completedResult(response) {
   const images = Array.isArray(response?.data) ? response.data : [];
-  const data = images.filter(image => isHttps(image?.image_url));
+  const data = images.filter(image => image?.success !== false && !image?.error &&
+    !states(image).some(state => pending.has(state) || failed.has(state)) && isHttps(image?.image_url));
   if (!data.length) throw new Error('The completed Nano Banana task has no usable HTTPS image.');
   return { data };
 }
