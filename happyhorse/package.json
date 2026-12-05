@@ -1,6 +1,6 @@
 {
   "name": "@acedatacloud/node-red-happyhorse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate and edit HappyHorse videos and retrieve the finished clip in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",
