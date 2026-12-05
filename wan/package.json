@@ -1,6 +1,6 @@
 {
   "name": "@acedatacloud/node-red-wan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate Wan videos from prompts and reference media, and retrieve results in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",
