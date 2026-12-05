@@ -1,6 +1,6 @@
 {
   "name": "@acedatacloud/node-red-nano-banana",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate, edit and retrieve Nano Banana images in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",
