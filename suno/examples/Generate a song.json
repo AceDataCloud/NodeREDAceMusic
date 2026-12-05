@@ -1,0 +1,123 @@
+[
+  {
+    "id": "e700000000000001",
+    "type": "tab",
+    "label": "Generate a Suno song",
+    "disabled": false,
+    "info": "Configure a Suno account before clicking Inject. Each click submits one billable generation. The original task is checked once; keep its ID to check again if pending."
+  },
+  {
+    "id": "e700000000000002",
+    "type": "acedatacloud-suno-account",
+    "name": "Suno"
+  },
+  {
+    "id": "e700000000000003",
+    "z": "e700000000000001",
+    "type": "inject",
+    "name": "Submit one song",
+    "props": [{ "p": "payload" }],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "{\"action\":\"generate\",\"model\":\"chirp-v6\",\"prompt\":\"A calm piano instrumental for a rainy afternoon\",\"instrumental\":true}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 100,
+    "wires": [["e700000000000004"]]
+  },
+  {
+    "id": "e700000000000004",
+    "z": "e700000000000001",
+    "type": "acedatacloud-suno-generate",
+    "name": "",
+    "account": "e700000000000002",
+    "x": 390,
+    "y": 100,
+    "wires": [["e700000000000005", "e700000000000006"]]
+  },
+  {
+    "id": "e700000000000005",
+    "z": "e700000000000001",
+    "type": "debug",
+    "name": "Save original task ID",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "e700000000000006",
+    "z": "e700000000000001",
+    "type": "delay",
+    "name": "Wait once before lookup",
+    "pauseType": "delay",
+    "timeout": "60",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "x": 660,
+    "y": 120,
+    "wires": [["e700000000000007"]]
+  },
+  {
+    "id": "e700000000000007",
+    "z": "e700000000000001",
+    "type": "acedatacloud-suno-task",
+    "name": "",
+    "account": "e700000000000002",
+    "x": 900,
+    "y": 120,
+    "wires": [["e700000000000008"], ["e700000000000008"]]
+  },
+  {
+    "id": "e700000000000008",
+    "z": "e700000000000001",
+    "type": "debug",
+    "name": "Task status and tracks",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 1130,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "e700000000000009",
+    "z": "e700000000000001",
+    "type": "catch",
+    "name": "Suno error",
+    "scope": ["e700000000000004", "e700000000000007"],
+    "uncaught": false,
+    "x": 660,
+    "y": 180,
+    "wires": [["e70000000000000a"]]
+  },
+  {
+    "id": "e70000000000000a",
+    "z": "e700000000000001",
+    "type": "debug",
+    "name": "Request error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "error",
+    "targetType": "msg",
+    "x": 900,
+    "y": 180,
+    "wires": []
+  }
+]

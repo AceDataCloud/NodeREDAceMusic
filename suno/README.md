@@ -14,7 +14,9 @@ npm install @acedatacloud/node-red-suno
 
 ## Submit a Suno job
 
-1. Add **Suno generate**. Create a Suno account configuration with an [Ace Data Cloud application token](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen) that has Suno access.
+Import **Examples → @acedatacloud/node-red-suno → Generate a song**, or add **Suno generate** to a flow.
+
+1. Create a Suno account configuration with an [Ace Data Cloud application token](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen) that has Suno access.
 2. Send a request as `msg.payload`, such as the JSON below. The node sends one asynchronous request per input. Generation can incur charges.
 3. Save the task ID returned in `msg.payload`. Use **Suno task** with the same account to check it. If a submission times out, check your application history before retrying.
 
