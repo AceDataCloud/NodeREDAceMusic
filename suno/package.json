@@ -1,6 +1,6 @@
 {
   "name": "@acedatacloud/node-red-suno",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Generate Suno audio and lyrics, optimize styles, extract vocal segments, export media, and check tasks in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",
