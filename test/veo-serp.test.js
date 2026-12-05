@@ -3,6 +3,8 @@
 const { after, afterEach, before, test } = require('node:test');
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
+const fs = require('node:fs');
+const path = require('node:path');
 const helper = require('node-red-node-test-helper');
 
 helper.init(require.resolve('node-red'));
@@ -97,17 +99,26 @@ test('Veo routes mismatched tasks, provider failures and unusable results to Cat
 
 test('Google Search supports web, images, news, maps, places and videos and preserves the full response', async t => {
   await load('serp');
-  const results = { organic_results: [{ title: 'Source', link: 'https://example.org' }], custom_metadata: { count: 1 } };
-  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(results));
-  const types = ['search', 'images', 'news', 'maps', 'places', 'videos'];
+  const cost = { amount: 0.01, currency: 'credit' };
+  const results = {
+    search: { organic: [{ title: 'Source', link: 'https://example.org' }], knowledge_graph: { title: 'Entity' }, answer_box: { answer: 'Answer' }, cost },
+    images: { images: [{ image_url: 'https://example.org/full.png', thumbnail_url: 'https://example.org/thumb.png', image_width: 1920, image_height: 1080 }], cost },
+    news: { news: [{ title: 'News', link: 'https://example.org/news', date: '2026-12-01', source: 'Example' }], cost },
+    maps: { maps: [{ title: 'Map result', latitude: 31.23, longitude: 121.47 }], places: [{ title: 'Separate place' }], cost },
+    places: { places: [{ title: 'Cafe', address: 'Example Road', rating: 4.5 }], cost },
+    videos: { videos: [{ title: 'Video', link: 'https://example.org/watch', video_url: 'https://example.org/video.mp4', duration: '02:30' }], cost }
+  };
+  const fetch = t.mock.method(globalThis, 'fetch', async (_url, options) => Response.json(results[JSON.parse(options.body).type]));
+  const types = Object.keys(results);
   for (const type of types) {
     const output = await observe('search', 'result', {
       topic: 'google', payload: {
         query: ' example topic ', type, country: 'us', language: 'en', page: 2,
-        ...(type === 'images' ? { image_size: 'large' } : {})
+        ...(type === 'images' ? { image_size: 'large' } : {}),
+        ...(type === 'news' ? { range: 'qdr:w' } : {})
       }
     });
-    assert.deepEqual(output.payload, results);
+    assert.deepEqual(output.payload, results[type]);
     assert.equal(output.topic, 'google');
     assert.equal(output.aceService, 'serp');
     assert.ok(!JSON.stringify(output).includes('fixture-token'));
@@ -123,6 +134,40 @@ test('Google Search supports web, images, news, maps, places and videos and pres
     assert.equal(body.country, 'us');
     assert.equal(body.language, 'en');
     if (body.type === 'images') assert.equal(body.image_size, 'large');
+    if (body.type === 'news') assert.equal(body.range, 'qdr:w');
+  }
+});
+
+test('Google Search preserves empty results and reports malformed or failed responses without retrying', async t => {
+  await load('serp');
+  const replies = [
+    Response.json({ maps: [], cost: { amount: 0.01, currency: 'credit' } }),
+    new Response('private diagnostic', { status: 429 }),
+    Response.json({ error: { code: 'search_failed' } }),
+    new Response('{', { status: 200 }),
+    Response.json(null)
+  ];
+  const fetch = t.mock.method(globalThis, 'fetch', async () => replies.shift());
+  const empty = await observe('search', 'result', { payload: { query: 'parks', type: 'maps' } });
+  assert.deepEqual(empty.payload, { maps: [], cost: { amount: 0.01, currency: 'credit' } });
+  for (const [index, expected] of [/HTTP 429/, /did not return a result/, /valid JSON/, /did not return a result/].entries()) {
+    const result = await observe('search', 'errors', { payload: 'example' });
+    assert.match(result.error.message, expected);
+    assert.ok(!JSON.stringify(result).includes('private diagnostic'));
+    assert.equal(fetch.mock.callCount(), index + 2);
+  }
+});
+
+test('Google Search example offers all six types without automatic requests', () => {
+  const file = path.join(__dirname, '..', 'serp', 'examples', 'Search Google by type.json');
+  const flow = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const search = flow.find(node => node.type === 'acedatacloud-serp-search');
+  const injects = flow.filter(node => node.type === 'inject');
+  assert.deepEqual(injects.map(node => JSON.parse(node.payload).type), ['search', 'images', 'news', 'maps', 'places', 'videos']);
+  for (const inject of injects) {
+    assert.equal(inject.once, false);
+    assert.ok(!inject.repeat && !inject.crontab);
+    assert.deepEqual(inject.wires, [[search.id]]);
   }
 });
 

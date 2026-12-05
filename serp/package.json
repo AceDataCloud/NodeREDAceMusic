@@ -1,6 +1,6 @@
 {
   "name": "@acedatacloud/node-red-serp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search Google for web, image, news, map, place and video results in Node-RED.",
   "license": "MIT",
   "author": "Ace Data Cloud",

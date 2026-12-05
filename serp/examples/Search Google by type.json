@@ -1,0 +1,62 @@
+[
+  {
+    "id": "a500000000000001", "type": "tab", "label": "Search Google by type", "disabled": false,
+    "info": "Configure a Google Search account and click the desired Inject node. Each click sends one search and can use Credits."
+  },
+  { "id": "a500000000000002", "type": "acedatacloud-serp-account", "name": "Google Search" },
+  {
+    "id": "a500000000000003", "z": "a500000000000001", "type": "inject", "name": "Web pages",
+    "props": [{ "p": "payload" }, { "p": "topic", "vt": "str" }], "repeat": "", "crontab": "", "once": false,
+    "topic": "search", "payload": "{\"query\":\"Node-RED documentation\",\"type\":\"search\"}", "payloadType": "json",
+    "x": 160, "y": 80, "wires": [["a500000000000009"]]
+  },
+  {
+    "id": "a500000000000004", "z": "a500000000000001", "type": "inject", "name": "Images",
+    "props": [{ "p": "payload" }, { "p": "topic", "vt": "str" }], "repeat": "", "crontab": "", "once": false,
+    "topic": "images", "payload": "{\"query\":\"paper lantern over water\",\"type\":\"images\",\"image_size\":\"large\"}", "payloadType": "json",
+    "x": 150, "y": 130, "wires": [["a500000000000009"]]
+  },
+  {
+    "id": "a500000000000005", "z": "a500000000000001", "type": "inject", "name": "News",
+    "props": [{ "p": "payload" }, { "p": "topic", "vt": "str" }], "repeat": "", "crontab": "", "once": false,
+    "topic": "news", "payload": "{\"query\":\"renewable energy\",\"type\":\"news\",\"range\":\"qdr:w\"}", "payloadType": "json",
+    "x": 150, "y": 180, "wires": [["a500000000000009"]]
+  },
+  {
+    "id": "a500000000000006", "z": "a500000000000001", "type": "inject", "name": "Maps",
+    "props": [{ "p": "payload" }, { "p": "topic", "vt": "str" }], "repeat": "", "crontab": "", "once": false,
+    "topic": "maps", "payload": "{\"query\":\"parks in San Francisco\",\"type\":\"maps\"}", "payloadType": "json",
+    "x": 150, "y": 230, "wires": [["a500000000000009"]]
+  },
+  {
+    "id": "a500000000000007", "z": "a500000000000001", "type": "inject", "name": "Places",
+    "props": [{ "p": "payload" }, { "p": "topic", "vt": "str" }], "repeat": "", "crontab": "", "once": false,
+    "topic": "places", "payload": "{\"query\":\"coffee in San Francisco\",\"type\":\"places\"}", "payloadType": "json",
+    "x": 150, "y": 280, "wires": [["a500000000000009"]]
+  },
+  {
+    "id": "a500000000000008", "z": "a500000000000001", "type": "inject", "name": "Videos",
+    "props": [{ "p": "payload" }, { "p": "topic", "vt": "str" }], "repeat": "", "crontab": "", "once": false,
+    "topic": "videos", "payload": "{\"query\":\"Node-RED tutorial\",\"type\":\"videos\"}", "payloadType": "json",
+    "x": 150, "y": 330, "wires": [["a500000000000009"]]
+  },
+  {
+    "id": "a500000000000009", "z": "a500000000000001", "type": "acedatacloud-serp-search",
+    "name": "", "account": "a500000000000002", "searchType": "search", "x": 420, "y": 205,
+    "wires": [["a50000000000000a"]]
+  },
+  {
+    "id": "a50000000000000a", "z": "a500000000000001", "type": "debug", "name": "Results by topic",
+    "active": true, "tosidebar": true, "console": false, "complete": "true", "targetType": "full",
+    "x": 670, "y": 205, "wires": []
+  },
+  {
+    "id": "a50000000000000b", "z": "a500000000000001", "type": "catch", "name": "Search errors",
+    "scope": ["a500000000000009"], "uncaught": false, "x": 420, "y": 390, "wires": [["a50000000000000c"]]
+  },
+  {
+    "id": "a50000000000000c", "z": "a500000000000001", "type": "debug", "name": "Error",
+    "active": true, "tosidebar": true, "console": false, "complete": "error", "targetType": "msg",
+    "x": 650, "y": 390, "wires": []
+  }
+]
